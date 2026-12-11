@@ -652,7 +652,7 @@ body::before{
 .days-card .unit{color:var(--ink-soft);letter-spacing:.3em;font-size:14px;margin:6px 0 18px}
 .count-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
 .count-box{background:var(--jade-deep);border:1px solid var(--line);border-radius:10px;padding:12px 6px}
-.count-box .n{font-size:22px;color:var(--cinnabar);font-weight:600}
+.count-box .n{font-size:32px;color:var(--cinnabar);font-weight:600}
 .count-box .l{font-size:11px;color:var(--ink-faint);letter-spacing:.15em}
 
 /* ============ 纪念日星轨（点亮小星星） ============ */
@@ -1338,6 +1338,7 @@ body::before{
 }
 .meet-clock span{display:inline-block;transition:transform .15s ease}
 .meet-clock span.tick{transform:scale(1.08)}
+.meet-clock .meet-unit{font-style:normal;font-size:12px;color:var(--ink-soft);letter-spacing:.05em;margin:0 3px;display:inline-block}
 .meet-count .meet-date{font-size:14px;color:var(--ink-soft);letter-spacing:.12em}
 .meet-arrive{display:none;margin-top:14px;color:var(--cinnabar);font-size:16px;font-weight:600;letter-spacing:.1em}
 
@@ -2210,7 +2211,7 @@ if (localStorage.getItem('gate_ok') === '1') {
       <div class="meet-days"><span class="meet-days-num" id="meetDaysNum">0</span><span class="meet-days-unit">天</span></div>
       <!-- [R4-4] 时分秒时钟（精确到秒） -->
       <div class="meet-clock" id="meetClock">
-        <span id="meetH">00</span>:<span id="meetM">00</span>:<span id="meetS">00</span>
+        <span id="meetH">00</span><i class="meet-unit">时</i><span id="meetM">00</span><i class="meet-unit">分</i><span id="meetS">00</span><i class="meet-unit">秒</i>
       </div>
       <div class="meet-date" id="meetDate">2027年1月16日 · 17:40 · 遂宁</div>
       <div class="meet-arrive" id="meetArrive">🎉 就是今天！我们见面啦！</div>
@@ -2681,11 +2682,11 @@ const DATA = {
   giftReveal: "你想知道我对你的爱是什么吗？就是从心底里喜欢你，觉得你的一举一动都很可爱，不高兴你比喜欢我更喜欢别人。你要喜欢别人了我会哭，但是还是喜欢你。",
 
   timeline: [
-    { date: "某年某月", text: "第一张合照", img: "1.jpg" },
-    { date: "某年某月", text: "我们的视频通话（爱睡觉的小猪）", img: "2.jpg" },
-    { date: "某年某月", text: "一起走过的地方（请补充）", img: "3.jpg" },
-    { date: "某年某月", text: "博物馆一日游（爱睡觉的小猪2.0）", img: "4.jpg" },
-    { date: "某年某月", text: "毕业合影（好不容易成功版）", img: "5.jpg" },
+    { date: "", text: "第一张合照", img: "1.jpg" },
+    { date: "", text: "我们的视频通话（爱睡觉的小猪）", img: "2.jpg" },
+    { date: "", text: "一起走过的地方（请补充）", img: "3.jpg" },
+    { date: "", text: "博物馆一日游（爱睡觉的小猪2.0）", img: "4.jpg" },
+    { date: "", text: "毕业合影（好不容易成功版）", img: "5.jpg" },
   ],
 
   bucket: [
@@ -3147,7 +3148,7 @@ function renderTimeline(){
   document.getElementById("timelineList").innerHTML = DATA.timeline.map(item => `
     <div class="tl-item" data-expanded="0">
       <div class="tl-dot"></div>
-      <div class="tl-date">${item.date}</div>
+      ${item.date ? `<div class="tl-date">${item.date}</div>` : ""}
       <div class="tl-text">${item.text}</div>
       ${item.note ? `<div class="tl-note">${item.note}</div>` : ""}
       <div class="tl-toggle" aria-label="展开图片">＋</div>
@@ -3156,7 +3157,7 @@ function renderTimeline(){
           <div class="tl-photo-inner">${item.img
             ? `<img src="${item.img}" alt="">`
             : `<div class="tl-photo-placeholder">这里应该有一张照片，等你补上。</div>`}</div>
-          <div class="tl-polaroid-date">${item.date}</div>
+          ${item.date ? `<div class="tl-polaroid-date">${item.date}</div>` : ""}
         </div>
       </div>
     </div>`).join("") + coda;
@@ -4536,7 +4537,7 @@ document.getElementById("toTop").addEventListener("click", ()=>window.scrollTo({
     const w = track.clientWidth - 40;
     const p = FLIGHT_KM / (FLIGHT_KM + TRAIN_KM);
     plane.classList.add("flying");
-    plane.style.transition = "left 2.2s cubic-bezier(.4,0,.3,1)";
+    plane.style.transition = "left 3.6s cubic-bezier(.4,0,.3,1)";
     plane.style.left = (w * p) + "px";
     fill.style.width = (w * p + 20) + "px";
     remainEl.textContent = "还有 " + TRAIN_KM + " 公里";
@@ -4556,7 +4557,7 @@ document.getElementById("toTop").addEventListener("click", ()=>window.scrollTo({
     const p = FLIGHT_KM / (FLIGHT_KM + TRAIN_KM);
     const planeX = w * p;
     train.classList.add("moving");
-    train.style.transition = "right 1.6s ease";
+    train.style.transition = "right 2.6s ease";
     train.style.opacity = "1";
     train.style.right = (w - planeX - 24) + "px";
     if(window.__burstParticles) window.__burstParticles(train, 6);
