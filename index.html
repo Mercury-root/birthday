@@ -341,8 +341,15 @@ body::before{
   backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;
 }
 .city-rose-overlay.show{display:flex;animation:fadeIn .5s ease}
-.city-rose-stage{text-align:center}
-.city-rose{width:180px;height:220px;margin:0 auto}
+.city-rose-stage{text-align:center;position:relative}
+.city-rose{width:180px;height:220px;margin:0 auto;animation:roseSway 4.5s ease-in-out infinite;transform-origin:bottom center}
+@keyframes roseSway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+.rose-petal{position:absolute;width:12px;height:15px;border-radius:60% 0 60% 60%;background:linear-gradient(135deg,#e8a08a,#c8452f);opacity:0;pointer-events:none;animation:rosePetalFall 6s ease-in infinite}
+.rose-petal.rp1{left:34%;top:42%}
+.rose-petal.rp2{left:62%;top:46%;animation-delay:1.5s}
+.rose-petal.rp3{left:46%;top:40%;animation-delay:3s}
+.rose-petal.rp4{left:54%;top:48%;animation-delay:4.5s}
+@keyframes rosePetalFall{0%{opacity:0;transform:translate(0,0) rotate(0deg)}12%{opacity:.9;transform:translate(8px,24px) rotate(55deg)}35%{opacity:.85;transform:translate(-6px,70px) rotate(150deg)}60%{opacity:.7;transform:translate(10px,130px) rotate(250deg)}85%{opacity:.4;transform:translate(-8px,190px) rotate(340deg)}100%{opacity:0;transform:translate(12px,250px) rotate(430deg)}}
 .city-rose svg{width:100%;height:100%}
 .city-rose-quote{color:#f0e9d8;font-size:15px;letter-spacing:.08em;margin-top:16px;line-height:1.8}
 .city-rose-close{
@@ -391,6 +398,7 @@ body::before{
   box-shadow:0 18px 44px rgba(0,0,0,.45), inset -10px 0 14px -8px rgba(0,0,0,.5);
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
+  will-change:transform;
   cursor:grab;
 }
 .photowall.dragging .pw-card{cursor:grabbing}
@@ -2594,6 +2602,10 @@ if (localStorage.getItem('gate_ok') === '1') {
   <div class="city-rose-stage">
     <div class="city-rose" id="cityRose"></div>
     <div class="city-rose-quote">爱能克服远距离。</div>
+    <span class="rose-petal rp1"></span>
+    <span class="rose-petal rp2"></span>
+    <span class="rose-petal rp3"></span>
+    <span class="rose-petal rp4"></span>
   </div>
 </div>
 
@@ -3013,16 +3025,12 @@ function renderAlbum(){
       c.style.transform = `rotateY(${a}rad) translateZ(${radius}px)`;
       const depth = Math.cos(rel);
       const bright = 0.35 + 0.65 * ((depth + 1) / 2);
-      // 角差 blur：越远越模糊（三重深度线索：亮度+透明度+模糊）
-      const angleDiff = Math.min(rel, Math.PI*2 - rel);   // 0~π
-      const blur = (angleDiff / Math.PI) * 2;             // 0~2px
+      // 深度线索：亮度 + 透明度（去掉 blur 和动态 margin，滚动更流畅）
       c.style.opacity = (0.3 + 0.7 * bright).toFixed(2);
-      c.style.filter = `brightness(${bright.toFixed(2)}) blur(${blur.toFixed(2)}px)`;
+      c.style.filter = `brightness(${bright.toFixed(2)})`;
       c.style.zIndex = Math.round(depth * 100);
       const isFacing = Math.abs(depth - 1) < 0.18;
       c.classList.toggle("facing", isFacing);
-      // 正面卡片轻微上浮
-      c.style.marginTop = isFacing ? "-148px" : "-140px";
       // 玫瑰卡：成为 facing 时触发生长
       const item = items[i];
       if(item.type === "rose" && isFacing){
