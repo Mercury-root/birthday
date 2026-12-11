@@ -830,7 +830,7 @@ body::before{
   font-weight:600;background:linear-gradient(135deg,#c8452f,#a83224);
   font-family:var(--font-yan),"Noto Serif SC",serif;
 }
-.scratch-card .scratch-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;border:none}
+.scratch-card .scratch-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;border:none;touch-action:none}
 .scratch-tip{text-align:center;color:var(--ink-faint);font-size:12px;letter-spacing:.15em;margin-top:10px}
 .scratch-all{display:none;text-align:center;color:var(--gold-soft);font-size:14px;letter-spacing:.1em;margin-top:14px;line-height:1.8}
 .scratch-grid.all .scratch-all{display:block}
@@ -1625,7 +1625,7 @@ body::after{
 .draw-lot .dl-knot{
   position:absolute;left:50%;top:70px;transform:translateX(-50%);
   width:26px;height:26px;border-radius:50% 0 50% 50%;background:var(--cinnabar);
-  cursor:grab;box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:2;
+  cursor:grab;touch-action:none;box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:2;
 }
 .draw-lot .dl-stick{
   position:absolute;left:50%;top:74px;transform:translateX(-50%) translateY(-120px);
@@ -3491,7 +3491,7 @@ function initScratch(){
     ctx.font = "26px 'STKaiti','Kaiti SC','KaiTi', serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText("刮 开 有 喜", canvas.width/2, canvas.height/2);
 
-    let scratching = false, lastP = null, revealed = false, starTimer = null;
+    let scratching = false, lastP = null, revealed = false, starTimer = null, lastRevealCheck = 0;
 
     function scratchTo(x, y){
       // 坐标映射（canvas 是 2x 缩放）
@@ -3510,7 +3510,10 @@ function initScratch(){
         spawnStar(x, y);
         starTimer = setTimeout(()=>{ starTimer = null; }, 60);
       }
-      if(!revealed) checkReveal();
+      if(!revealed){
+        const now = performance.now();
+        if(now - lastRevealCheck > 150){ lastRevealCheck = now; checkReveal(); }
+      }
     }
     function spawnStar(x, y){
       const s = document.createElement("span");
@@ -4474,9 +4477,9 @@ document.getElementById("toTop").addEventListener("click", ()=>window.scrollTo({
 
   // 手动拉轴：拖动滑块，飞机和火车同时向中间移动
   slider.addEventListener("input", ()=>{
-    if(connected) return;
     const p = slider.value / 100;
     if(p >= 0.55){ planeStage = Math.max(planeStage, 1); }
+    if(p < 1 && connected){ connected = false; track.classList.remove("done"); }
     setProgress(p);
     sliderTip.textContent = p >= 1 ? "距离归零" : "还有 " + Math.round(currentDist()*(1-p)) + " 公里";
   });
