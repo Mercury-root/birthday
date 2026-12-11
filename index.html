@@ -344,12 +344,6 @@ body::before{
 .city-rose-stage{text-align:center;position:relative}
 .city-rose{width:180px;height:220px;margin:0 auto;animation:roseSway 4.5s ease-in-out infinite;transform-origin:bottom center}
 @keyframes roseSway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
-.rose-petal{position:absolute;width:12px;height:15px;border-radius:60% 0 60% 60%;background:linear-gradient(135deg,#e8a08a,#c8452f);opacity:0;pointer-events:none;animation:rosePetalFall 6s ease-in infinite}
-.rose-petal.rp1{left:34%;top:42%}
-.rose-petal.rp2{left:62%;top:46%;animation-delay:1.5s}
-.rose-petal.rp3{left:46%;top:40%;animation-delay:3s}
-.rose-petal.rp4{left:54%;top:48%;animation-delay:4.5s}
-@keyframes rosePetalFall{0%{opacity:0;transform:translate(0,0) rotate(0deg)}12%{opacity:.9;transform:translate(8px,24px) rotate(55deg)}35%{opacity:.85;transform:translate(-6px,70px) rotate(150deg)}60%{opacity:.7;transform:translate(10px,130px) rotate(250deg)}85%{opacity:.4;transform:translate(-8px,190px) rotate(340deg)}100%{opacity:0;transform:translate(12px,250px) rotate(430deg)}}
 .city-rose svg{width:100%;height:100%}
 .city-rose-quote{color:#f0e9d8;font-size:15px;letter-spacing:.08em;margin-top:16px;line-height:1.8}
 .city-rose-close{
@@ -858,6 +852,7 @@ body::before{
 
 /* ============ 烟花 ============ */
 .firework-stage{position:relative;height:360px;background:radial-gradient(ellipse at 50% 100%,#1f2e26,#0d1410);border-radius:14px;overflow:hidden;cursor:pointer}
+.firework-text-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .firework-stage .tip{
   position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#d8cbb0;
   letter-spacing:.25em;font-size:13px;pointer-events:none;
@@ -2409,6 +2404,7 @@ if (localStorage.getItem('gate_ok') === '1') {
     <div style="text-align:center;margin-bottom:14px"><span class="verse-v">火树银花合，星桥铁锁开</span></div>
     <div class="firework-stage" id="fireworkStage">
       <div class="tip">点击夜空，点燃铁花</div>
+      <canvas class="firework-text-canvas" id="fireworkTextCanvas"></canvas>
     </div>
   </section>
 
@@ -2600,10 +2596,6 @@ if (localStorage.getItem('gate_ok') === '1') {
   <div class="city-rose-stage">
     <div class="city-rose" id="cityRose"></div>
     <div class="city-rose-quote">爱能克服远距离。</div>
-    <span class="rose-petal rp1"></span>
-    <span class="rose-petal rp2"></span>
-    <span class="rose-petal rp3"></span>
-    <span class="rose-petal rp4"></span>
   </div>
 </div>
 
@@ -4662,6 +4654,65 @@ const blowRingFg = document.getElementById("blowRingFg");
 const RING_LEN = 119.4; // 2πr, r=19
 let blowTimer = null, blowStart = 0, blowRAF = null;
 
+/* 烟花堆字：王欣艺 → 生日快乐 → 大蛋糕+玫瑰 */
+function animateFireworkText(){
+  const canvas = document.getElementById("fireworkTextCanvas");
+  const stage = document.getElementById("fireworkStage");
+  if(!canvas || !stage) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = stage.clientWidth || 360, H = stage.clientHeight || 360;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  canvas.style.width = W + "px"; canvas.style.height = H + "px";
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const scenes = [{ text:"王欣艺" }, { text:"生日快乐" }, { type:"cake" }];
+  let si = 0;
+  function sample(paint){
+    const off = document.createElement("canvas");
+    off.width = W; off.height = H;
+    const o = off.getContext("2d");
+    o.fillStyle = "#fff";
+    paint(o, W, H);
+    const d = o.getImageData(0, 0, W, H).data;
+    const pts = [];
+    for(let y=0; y<H; y+=4){ for(let x=0; x<W; x+=4){ if(d[(y*W+x)*4+3] > 128) pts.push({x, y}); } }
+    return pts;
+  }
+  const textPts = t => sample((o,w,h)=>{ o.font = "700 " + Math.min(66, w/(t.length*1.2)) + "px 'Kaiti SC','STKaiti','KaiTi',serif"; o.textAlign="center"; o.textBaseline="middle"; o.fillText(t, w/2, h/2); });
+  const cakePts = () => sample((o,w,h)=>{
+    const cx=w/2, cy=h/2+22;
+    o.fillRect(cx-70,cy-46,140,26); o.fillRect(cx-52,cy-72,104,26); o.fillRect(cx-34,cy-98,68,26);
+    o.fillRect(cx-2,cy-118,4,20); o.beginPath(); o.arc(cx,cy-124,8,0,Math.PI*2); o.fill();
+    o.beginPath(); o.arc(cx+86,cy-40,20,0,Math.PI*2); o.fill(); o.fillRect(cx+85,cy-20,3,24);
+  });
+  function play(points){
+    const colors = ["#ffd24a","#ff9a3c","#ff6b6b","#ffc2d1","#ffe08a"];
+    const parts = points.map(p => ({ x:Math.random()*W, y:Math.random()*H, tx:p.x, ty:p.y, d:Math.random()*0.7, c:colors[(Math.random()*colors.length)|0], s:1.5+Math.random()*1.5 }));
+    const t0 = performance.now();
+    function step(now){
+      const t = (now - t0) / 1000;
+      ctx.clearRect(0,0,W,H);
+      for(const p of parts){
+        const k = Math.min(1, Math.max(0, (t - p.d) / 0.7));
+        const e = 1 - Math.pow(1-k, 3);
+        const x = p.x + (p.tx - p.x)*e, y = p.y + (p.ty - p.y)*e;
+        let a = k < 0.9 ? 1 : Math.max(0, 1 - (k-0.9)/0.1);
+        if(t > 2.4) a = Math.max(0, 1 - (t-2.4)/0.6);
+        ctx.globalAlpha = a; ctx.fillStyle = p.c; ctx.fillRect(x, y, p.s, p.s);
+      }
+      ctx.globalAlpha = 1;
+      if(t < 3){ requestAnimationFrame(step); }
+      else { si++; if(si < scenes.length){ next(); } else { ctx.clearRect(0,0,W,H); } }
+    }
+    requestAnimationFrame(step);
+  }
+  function next(){
+    const sc = scenes[si];
+    play(sc.type === "cake" ? cakePts() : textPts(sc.text));
+  }
+  next();
+}
+
 function blowComplete(){
   if(vcakeStage.classList.contains("cut")) return;
   vcakeStage.classList.add("cut");
@@ -4673,6 +4724,7 @@ function blowComplete(){
   setTimeout(()=>{
     document.getElementById("firework").scrollIntoView({ behavior:"smooth" });
     autoFireworks(3);
+    setTimeout(animateFireworkText, 1300);
   }, 900);
 }
 function resetBlow(){
