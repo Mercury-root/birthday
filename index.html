@@ -4364,15 +4364,15 @@ document.getElementById("toTop").addEventListener("click", ()=>window.scrollTo({
   }
   setupTicketDrag(ticketFlight, 1);
   setupTicketDrag(ticketTrain, -1);
+  // 距离轨道：点飞机起飞 → 点火车移动 → 拉轴缩短距离
+  let connected = false;
+  try { connected = localStorage.getItem("birthday_city_connected") === "true"; }catch(e){}
+
   // 刷新后已撕票：直接显示终态
   if(ticketsTorn && !connected){
     ticketFlight.classList.add("torn");
     ticketTrain.classList.add("torn");
   }
-
-  // 距离轨道：点飞机起飞 → 点火车移动 → 拉轴缩短距离
-  let connected = false;
-  try { connected = localStorage.getItem("birthday_city_connected") === "true"; }catch(e){}
 
   const slider = document.getElementById("dcSlider");
   const sliderTip = document.getElementById("dcSliderTip");
