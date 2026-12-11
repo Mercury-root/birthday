@@ -4169,12 +4169,19 @@ function renderDaysStats(){
 /* 音频：必须用户点击入口后播放 */
 const audioFab = document.getElementById("audioFab");
 let audio = null;
+function initBgm(){
+  if(!DATA.audio.src || audio) return;
+  audio = new Audio(encodeURIComponent(DATA.audio.src));
+  audio.loop = true;
+  audio.volume = 0.7;
+  const tryPlay = ()=>{ audio.play().then(()=>{ audioFab.classList.add("playing"); audioFab.textContent = "♫"; }).catch(()=>{}); };
+  tryPlay();
+  const unlock = ()=>{ tryPlay(); ["pointerdown","touchstart","keydown"].forEach(ev=>document.removeEventListener(ev, unlock)); };
+  ["pointerdown","touchstart","keydown"].forEach(ev=>document.addEventListener(ev, unlock));
+}
+initBgm();
 audioFab.addEventListener("click", ()=>{
-  if(!DATA.audio.src){ alert("还没有设置背景音乐，等你在 DATA.audio.src 里补充音频文件后，点击这里即可播放。"); return; }
-  if(!audio){
-    audio = new Audio(encodeURIComponent(DATA.audio.src));
-    audio.loop = true;
-  }
+  if(!audio){ initBgm(); if(!audio) return; }
   if(audio.paused){ audio.play(); audioFab.classList.add("playing"); audioFab.textContent = "♫"; }
   else { audio.pause(); audioFab.classList.remove("playing"); audioFab.textContent = "♪"; }
 });
@@ -4653,7 +4660,7 @@ const blowRingFg = document.getElementById("blowRingFg");
 const RING_LEN = 119.4; // 2πr, r=19
 let blowTimer = null, blowStart = 0, blowRAF = null;
 
-/* 烟花堆字：王欣艺 → 生日快乐 → 大蛋糕+玫瑰（绿色粒子，慢速成形，停顿5秒） */
+/* 烟花堆字：王欣艺 → 生日快乐 → 大蛋糕（柔和绿、软光晕、停顿3.5秒） */
 function animateFireworkText(){
   const canvas = document.getElementById("fireworkTextCanvas");
   const stage = document.getElementById("fireworkStage");
@@ -4666,7 +4673,7 @@ function animateFireworkText(){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const scenes = [{ text:"王欣艺" }, { text:"生日快乐" }, { type:"cake" }];
   let si = 0;
-  const GREEN = ["#7CFC00","#39FF14","#00E676","#B9F6CA","#A5D6A7","#66FF00"];
+  const GREEN = ["#7bd07a","#5dbd5d","#a3e0a0","#c8eec4","#4fae4f"];
   function sample(paint){
     const off = document.createElement("canvas");
     off.width = W; off.height = H;
@@ -4680,42 +4687,31 @@ function animateFireworkText(){
   }
   const textPts = t => sample((o,w,h)=>{ o.font = "700 " + Math.min(84, w/(t.length*1.02)) + "px 'Kaiti SC','STKaiti','KaiTi',serif"; o.textAlign="center"; o.textBaseline="middle"; o.fillText(t, w/2, h/2); });
   const cakePts = () => sample((o,w,h)=>{
-    const cx=w/2, cy=h/2+14;
-    o.fillRect(cx-88,cy-58,176,30); o.fillRect(cx-65,cy-88,130,30); o.fillRect(cx-42,cy-118,84,30);
-    o.fillRect(cx-2,cy-142,4,24); o.beginPath(); o.arc(cx,cy-148,10,0,Math.PI*2); o.fill();
-    o.beginPath(); o.arc(cx+100,cy-46,25,0,Math.PI*2); o.fill(); o.fillRect(cx+99,cy-21,3,30);
+    const cx=w/2, cy=h/2+6;
+    o.fillRect(cx-104,cy-72,208,36); o.fillRect(cx-78,cy-108,156,36); o.fillRect(cx-52,cy-144,104,36);
+    o.fillRect(cx-2,cy-170,4,26); o.beginPath(); o.arc(cx,cy-176,12,0,Math.PI*2); o.fill();
   });
-  // 玫瑰花瓣（缓缓飘落，蛋糕场景时显示）
-  const petals = [];
-  for(let i=0;i<26;i++){ petals.push({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.4, vy:.35+Math.random()*.65, s:3+Math.random()*4, r:Math.random()*Math.PI*2, vr:(Math.random()-.5)*.03 }); }
-  function drawPetals(){
-    ctx.fillStyle = "#ff9eb5";
-    for(const p of petals){
-      p.y += p.vy; p.x += p.vx; p.r += p.vr;
-      if(p.y > H+10){ p.y = -10; p.x = Math.random()*W; }
-      ctx.globalAlpha = .7;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillRect(-p.s/2, -p.s/3, p.s, p.s*.66); ctx.restore();
-    }
-    ctx.globalAlpha = 1;
-  }
   function play(points){
-    const parts = points.map(p => ({ x:Math.random()*W, y:Math.random()*H, tx:p.x, ty:p.y, d:Math.random()*1.2, c:GREEN[(Math.random()*GREEN.length)|0], s:3+Math.random()*3 }));
+    const parts = points.map(p => ({ x:Math.random()*W, y:Math.random()*H, tx:p.x, ty:p.y, d:Math.random()*1.1, c:GREEN[(Math.random()*GREEN.length)|0], s:2.5+Math.random()*2 }));
     const t0 = performance.now();
     function step(now){
       const t = (now - t0) / 1000;
       ctx.clearRect(0,0,W,H);
-      const isCake = scenes[si].type === "cake";
-      if(isCake) drawPetals();
       for(const p of parts){
-        const k = Math.min(1, Math.max(0, (t - p.d) / 1.4));
+        const k = Math.min(1, Math.max(0, (t - p.d) / 1.3));
         const e = 1 - Math.pow(1-k, 3);
         const x = p.x + (p.tx - p.x)*e, y = p.y + (p.ty - p.y)*e;
         let a = 1;
-        if(t > 6.2) a = Math.max(0, 1 - (t-6.2)/.8);
-        ctx.globalAlpha = a; ctx.fillStyle = p.c; ctx.fillRect(x, y, p.s, p.s);
+        if(t > 4.7) a = Math.max(0, 1 - (t-4.7)/.7);
+        ctx.globalAlpha = a * .35;
+        ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(x, y, p.s*2.4, 0, Math.PI*2); ctx.fill();
+        ctx.globalAlpha = a;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(x, y, p.s*.75, 0, Math.PI*2); ctx.fill();
       }
       ctx.globalAlpha = 1;
-      if(t < 7){ requestAnimationFrame(step); }
+      if(t < 5.4){ requestAnimationFrame(step); }
       else { si++; if(si < scenes.length){ next(); } else { ctx.clearRect(0,0,W,H); } }
     }
     requestAnimationFrame(step);
