@@ -1291,10 +1291,10 @@ body::before{
   transform:rotate(-8deg);box-shadow:inset 0 0 0 1px rgba(246,234,208,.4);
 }
 /* [R4-3] 撕票：存根沿打孔线撕下旋转飘落，主券下沉 */
-.dc-ticket .tk-stub{transition:opacity .4s ease, transform .45s cubic-bezier(.4,0,.2,1)}
-.dc-ticket .tk-main{transition:transform .2s ease}
-.dc-ticket.torn .tk-stub{opacity:0;transform:translateX(-20px) rotateZ(-25deg) translateY(30px)}
-.dc-ticket.torn .tk-main{transform:translateY(2px)}
+.dc-ticket .tk-stub{transition:opacity .3s ease, transform .6s cubic-bezier(.4,0,.2,1)}
+.dc-ticket .tk-main{transition:transform .25s ease}
+.dc-ticket.torn .tk-stub{opacity:0;transform:translateX(-34px) translateY(46px) rotateZ(-38deg) scale(.7)}
+.dc-ticket.torn .tk-main{transform:translateY(3px) scale(1.03)}
 .dc-ticket.torn{transition:transform .5s ease, opacity .5s ease}
 .dc-ticket.torn{transform:scale(.6)}
 
@@ -1376,8 +1376,17 @@ body::before{
 .ld-egg .seal-stamp{margin:0 auto;display:inline-flex}
 .ld-egg .ld-trigger{font-size:30px;display:inline-block;cursor:pointer;transition:transform .3s;letter-spacing:.4em;background:none;border:none}
 .ld-egg .ld-trigger:active{transform:scale(1.3)}
-.ld-egg .ld-reveal{display:none;margin-top:18px;font-size:15px;color:var(--cinnabar);line-height:2;letter-spacing:.08em}
-.ld-heart{display:inline-block;font-size:44px;color:var(--cinnabar);animation:heartBeat 1.2s ease-in-out infinite;margin-bottom:4px}
+.ld-popup{position:fixed;inset:0;z-index:650;background:rgba(13,18,20,.94);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+.ld-popup.show{display:flex}
+.ld-popup-close{position:absolute;top:18px;right:22px;font-size:30px;color:var(--ink);background:none;border:none;cursor:pointer;line-height:1}
+.ld-heart-wrap{position:relative;display:inline-block;width:150px;height:150px}
+.ld-heart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:78px;line-height:1;filter:drop-shadow(0 0 22px rgba(255,90,70,.85)) drop-shadow(0 0 55px rgba(255,60,50,.5));animation:heartBeat 1.15s ease-in-out infinite}
+.ld-orbit{position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(224,201,148,.35);animation:orbitSpin 5s linear infinite}
+.ld-orbit::before,.ld-orbit::after{content:"";position:absolute;top:50%;left:50%;border-radius:50%}
+.ld-orbit::before{width:8px;height:8px;background:#fff6d0;box-shadow:0 0 12px 3px rgba(255,246,208,.9);transform:translate(-50%,-50%) translateY(-79px)}
+.ld-orbit::after{width:5px;height:5px;background:var(--gold-soft);box-shadow:0 0 9px rgba(224,201,148,.9);transform:translate(-50%,-50%) translateY(76px)}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.ld-ai{font-size:clamp(44px,10vw,64px);color:var(--cinnabar);letter-spacing:.22em;font-family:var(--font-yan),"Noto Serif SC",serif;text-shadow:0 0 18px rgba(200,69,47,.65);margin-top:20px}
 @keyframes heartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}40%{transform:scale(1)}60%{transform:scale(1.18)}80%{transform:scale(1)}}
 .ld-egg .ld-step{font-size:12px;color:var(--ink-faint);letter-spacing:.15em;margin-top:10px}
 /* 同心结 SVG 动画：两条红线从左右汇成结 */
@@ -2161,7 +2170,7 @@ if (localStorage.getItem('gate_ok') === '1') {
           </div>
           <div class="dc-track-remain" id="dcTrackRemain">还有 2200 公里</div>
           <div class="dc-arrive" id="dcArrive">
-            距离归零 —— “你为靠近我，走了那么远。”<span class="seal-stamp baiwen verse-seal" style="font-size:10px">近</span>
+            距离归零 —— “你为靠近我，走了那么远。”
             <div style="margin-top:8px"><button id="dcRoseAgain" type="button" style="font-size:12px;color:var(--gold-soft);background:transparent;border:1px solid rgba(201,168,106,.4);border-radius:14px;padding:3px 12px;cursor:pointer;letter-spacing:.12em;font-family:inherit">再看大玫瑰 ⟡</button></div>
           </div>
         </div>
@@ -2170,7 +2179,7 @@ if (localStorage.getItem('gate_ok') === '1') {
           <input type="range" class="dc-slider" id="dcSlider" min="0" max="100" value="0" aria-label="缩短距离">
           <div class="dc-slider-tip" id="dcSliderTip">点飞机起飞 · 再点火车 · 或直接拉轴</div>
         </div>
-        <div class="dc-verse" style="margin-top:10px"><span class="verse-v">金风玉露一相逢，便胜却人间无数</span><span class="seal-stamp baiwen verse-seal" style="font-size:10px">相<br>逢</span></div>
+        <div class="dc-verse" style="margin-top:10px"><span class="verse-v">金风玉露一相逢，便胜却人间无数</span></div>
       </div>
     </div>
   </section>
@@ -2196,7 +2205,6 @@ if (localStorage.getItem('gate_ok') === '1') {
   <!-- [L1-3] 幕间页：序 → 忆 -->
   <div class="interlude" data-il="1">
     <div class="il-text">此后，皆是回忆</div>
-    <span class="seal-stamp sm baiwen il-seal">忆</span>
   </div>
 
   <!-- ===== 纪念日 ===== -->
@@ -2248,7 +2256,7 @@ if (localStorage.getItem('gate_ok') === '1') {
       <div class="startrail-sky" id="startrailSky">
         <svg id="startrailSvg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet"></svg>
         <div class="startrail-done" style="position:absolute;left:0;right:0;bottom:14px;text-align:center">
-          你为它花的时间，让它变得独一无二。<span class="seal-stamp baiwen verse-seal" style="font-size:9px;margin-left:6px">驯</span>
+          你为它花的时间，让它变得独一无二。
         </div>
       </div>
       <div class="startrail-progress" id="startrailProgress">点亮 0 / 5 颗</div>
@@ -2301,7 +2309,7 @@ if (localStorage.getItem('gate_ok') === '1') {
     <div class="letter-envelope" id="letterEnvelope">
       <div class="le-front">
         <div class="le-verse">见字如面</div>
-        <span class="seal-stamp baiwen le-yi">驿</span>
+
         <div class="le-seal-wrap">
           <button class="le-seal" id="leSeal">生<br>辰</button>
           <svg class="le-ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" class="le-ring-fg"/></svg>
@@ -2327,7 +2335,6 @@ if (localStorage.getItem('gate_ok') === '1') {
   <!-- [L1-3] 幕间页：忆 → 愿 -->
   <div class="interlude" data-il="2">
     <div class="il-text">愿你所愿，皆能实现</div>
-    <span class="seal-stamp sm baiwen il-seal">愿</span>
   </div>
 
   <!-- ===== 虚拟蛋糕（合并了原吹蜡烛：花灯罩 / 花朝印 / 东风夜放花千树） ===== -->
@@ -2369,7 +2376,7 @@ if (localStorage.getItem('gate_ok') === '1') {
         <button class="seal-stamp baiwen" id="vcakeRelight" style="display:none">重<br>点</button>
       </div>
       <div class="blow-hint2">长按 1.5 秒，蓄一口气</div>
-      <div class="vcake-wish" id="vcakeWish">东风夜放花千树，更吹落、星如雨<span class="seal-stamp baiwen verse-seal" style="font-size:9px;margin-left:6px">上<br>元</span></div>
+      <div class="vcake-wish" id="vcakeWish">东风夜放花千树，更吹落、星如雨</div>
     </div>
   </section>
 
@@ -2379,7 +2386,7 @@ if (localStorage.getItem('gate_ok') === '1') {
       <div class="sec-title">打铁花</div>
       <div class="sec-sub">为你，放一场只属于我们的铁花火雨</div>
     </div>
-    <div style="text-align:center;margin-bottom:14px"><span class="verse-v">火树银花合，星桥铁锁开</span><span class="seal-stamp baiwen verse-seal" style="font-size:9px">上<br>元</span></div>
+    <div style="text-align:center;margin-bottom:14px"><span class="verse-v">火树银花合，星桥铁锁开</span></div>
     <div class="firework-stage" id="fireworkStage">
       <div class="tip">点击夜空，点燃铁花</div>
     </div>
@@ -2394,7 +2401,7 @@ if (localStorage.getItem('gate_ok') === '1') {
     <div class="scratch-grid" id="scratchGrid"><!-- JS 注入四张 --></div>
     <div class="scratch-tip">手指刮开金色涂层，揭晓属于你的兑换券</div>
     <div style="text-align:center;margin-top:8px"><button id="scratchRecoat" type="button" style="display:none;font-size:12px;color:var(--gold-soft);background:transparent;border:1px solid rgba(201,168,106,.4);border-radius:14px;padding:3px 14px;cursor:pointer;letter-spacing:.12em;font-family:inherit">重新刮一遍</button></div>
-    <div class="scratch-all" id="scratchAll">四张都收下，才是我全部的心意。<span class="seal-stamp baiwen verse-seal" style="font-size:9px;margin-left:6px">满</span></div>
+    <div class="scratch-all" id="scratchAll">四张都收下，才是我全部的心意。</div>
   </section>
 
   <!-- ===== 问答小游戏 ===== -->
@@ -2451,7 +2458,6 @@ if (localStorage.getItem('gate_ok') === '1') {
   <!-- [L1-3] 幕间页：愿 → 守 -->
   <div class="interlude" data-il="3">
     <div class="il-text">守一城，等一人</div>
-    <span class="seal-stamp sm baiwen il-seal">守</span>
   </div>
 
   <!-- ===== 心愿清单（合并：未来清单 + 愿望清单 + 未来约定） ===== -->
@@ -2493,7 +2499,6 @@ if (localStorage.getItem('gate_ok') === '1') {
   <!-- [L1-3] 幕间页：守 → 尾 -->
   <div class="interlude" data-il="4">
     <div class="il-text">故事还长，慢慢讲</div>
-    <span class="seal-stamp sm baiwen il-seal">尾</span>
   </div>
 
   <!-- ===== 山有木兮（异地暗语） ===== -->
@@ -2510,11 +2515,6 @@ if (localStorage.getItem('gate_ok') === '1') {
           <path class="knot-path knot-left" d="M10,60 C50,40 60,20 100,60 C140,100 150,80 190,60"/>
           <path class="knot-path knot-right" d="M10,80 C50,100 60,70 100,60 C140,50 150,90 190,80"/>
         </svg>
-        <span class="seal-stamp baiwen knot-seal">结</span>
-      </div>
-      <div class="ld-reveal" id="ldReveal">
-        <span class="ld-heart">❤</span><br>
-        <span id="ldSecret">爱你</span>
       </div>
     </div>
   </section>
@@ -2528,7 +2528,6 @@ if (localStorage.getItem('gate_ok') === '1') {
       —— 小王子
     </div>
     <div style="margin-top:48px;opacity:.6">
-      <span class="seal-stamp baiwen sm">归</span>
     </div>
   </section>
 
@@ -2537,7 +2536,6 @@ if (localStorage.getItem('gate_ok') === '1') {
     <button class="shake-btn" id="shakeBtn" aria-label="摇一摇落花瓣">摇一摇 · 落花</button>
     <div style="height:8px"></div>
     只属于小艾和小涵的秘密 · 谨以此刻，铭记此生<br>
-    <span class="seal-stamp sm baiwen" style="margin-top:16px">生<br>辰</span>
     <div class="footer-final" id="footerFinal">但愿人长久，千里共婵娟</div>
     <div class="footer-littleprince">真正重要的东西，用眼睛是看不见的。</div>
   </footer>
@@ -2573,7 +2571,6 @@ if (localStorage.getItem('gate_ok') === '1') {
   <div class="bouquet-stage">
     <div class="bouquet-wrap" id="bouquetWrap"></div>
     <div class="bouquet-quote">你在你的玫瑰花身上耗费的时间，使得你的玫瑰花变得如此重要。</div>
-    <span class="seal-stamp baiwen verse-seal" style="font-size:10px;margin-top:12px">园</span>
   </div>
 </div>
 
@@ -2582,8 +2579,7 @@ if (localStorage.getItem('gate_ok') === '1') {
   <button class="city-rose-close" id="cityRoseClose">×</button>
   <div class="city-rose-stage">
     <div class="city-rose" id="cityRose"></div>
-    <div class="city-rose-quote">你为靠近我，走了那么远。</div>
-    <span class="seal-stamp baiwen verse-seal" style="font-size:10px;margin-top:10px">近</span>
+    <div class="city-rose-quote">爱能克服远距离。</div>
   </div>
 </div>
 
@@ -2596,7 +2592,7 @@ if (localStorage.getItem('gate_ok') === '1') {
         <div class="letter-title">见字如面</div>
         <div class="salute">亲爱的小艾宝贝，</div>
         <div class="ph" style="display:block;padding:14px;text-align:center;margin:8px 0">—— 这封信的正文，请由你亲笔写下 ——<br>想对TA说的第一句话、遇见的心动、<br>这一路走来的感谢，都写在这里吧。</div>
-        <div class="sign">—— 永远爱你的 <span class="name">小涵</span> 敬上<br><span class="faint" style="font-size:12px">于 <span class="ph">某个日子</span></span><br><span class="seal-stamp sm baiwen gb-seal" style="margin-top:14px">某<br>印</span></div>
+        <div class="sign">—— 永远爱你的 <span class="name">小涵</span> 敬上<br><span class="faint" style="font-size:12px">于 <span class="ph">某个日子</span></span></div>
       </div>
     </div>
   </div>
@@ -2610,9 +2606,19 @@ if (localStorage.getItem('gate_ok') === '1') {
       <div class="hl-peace">平<br>安</div>
       <p>亲爱的小艾宝贝，</p>
       <p style="margin-top:12px"><span class="ph">—— 请在这里写下你的手写信全文 ——</span></p>
-      <p class="hl-sign"><span>小涵</span><br><span class="faint" style="font-size:12px">某年某月某日</span><br><span class="seal-stamp sm baiwen" style="margin-top:14px">某<br>印</span></p>
+      <p class="hl-sign"><span>小涵</span><br><span class="faint" style="font-size:12px">某年某月某日</span></p>
     </div>
   </div>
+</div>
+
+<!-- 山有木兮 · 爱你 弹窗 -->
+<div class="ld-popup" id="ldPopup">
+  <button class="ld-popup-close" id="ldPopupClose">×</button>
+  <div class="ld-heart-wrap">
+    <span class="ld-heart">❤</span>
+    <span class="ld-orbit"></span>
+  </div>
+  <div class="ld-ai" id="ldSecret">爱你</div>
 </div>
 
 <!-- SEGMENT_2_END -->
@@ -2940,7 +2946,6 @@ function renderAlbum(){
         <div class="rose-glow"></div>
         <div class="rose-holder">${ROSE_SVG}</div>
         <div class="rose-quote">也许世界上有五千朵和你一模一样的玫瑰，但只有你是我独一无二的玫瑰。</div>
-        <span class="rose-seal seal-stamp baiwen verse-seal" style="font-size:9px">玫</span>
       </div>`;
     }
     return `
@@ -3165,7 +3170,17 @@ function renderTimeline(){
     });
   });
   // [R4-6] 初始：小王子在第一个节点
-  if(items.length) princeToItem(items[0]);
+  if(items.length){
+    princeToItem(items[0]);
+    setTimeout(()=>{
+      if(prince && items[0]){
+        const p = prince.parentElement || timelineList.parentElement;
+        const pr = p.getBoundingClientRect();
+        const ir = items[0].getBoundingClientRect();
+        prince.style.top = Math.max(0, ir.top - pr.top + ir.height/2 - 24) + "px";
+      }
+    }, 400);
+  }
 }
 /* 从卡片中心迸发 3—5 朵小玫瑰 */
 function burstTimelineRoses(card){
@@ -3758,7 +3773,7 @@ document.getElementById("quizNext").addEventListener("click", ()=>{
     }
     const rate = Math.round(quizScore/DATA.quiz.length*100);
     let comment = "要多了解我一点哦 💌";
-    if(rate===100) comment = "满分！你是这世上最懂我的人 ❤";
+    if(rate===100) comment = "满分！你是我最爱的人 ❤";
     else if(rate>=75) comment = "很懂我啦，继续加油～";
     else if(rate>=50) comment = "还不错，我们还有很多时间慢慢了解";
     showModal("你的懂我指数", `答对了 ${quizScore}/${DATA.quiz.length} 题（${rate}分）<br>${comment}`);
@@ -4662,9 +4677,15 @@ document.getElementById("ldTrigger").addEventListener("click", ()=>{
     // 重新触发动画（移除后重加 class）
     egg.querySelectorAll(".knot-left,.knot-right").forEach(p=>{ p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; });
     setTimeout(()=>{
-      document.getElementById("ldReveal").style.display = "block";
+      document.getElementById("ldPopup").classList.add("show");
     }, 1300);
   }
+});
+document.getElementById("ldPopupClose").addEventListener("click", ()=>{
+  document.getElementById("ldPopup").classList.remove("show");
+});
+document.getElementById("ldPopup").addEventListener("click", (e)=>{
+  if(e.target.id === "ldPopup") e.target.classList.remove("show");
 });
 
 /* 卡片隔一张做毛边（宣纸手撕边） */
