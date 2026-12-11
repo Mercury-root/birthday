@@ -826,7 +826,7 @@ body::before{
 .scratch-card{position:relative;aspect-ratio:16/7;border-radius:12px;overflow:hidden}
 .scratch-prize{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
-  font-size:13px;color:#e0c994;letter-spacing:.08em;pointer-events:none;padding:10px;line-height:1.5;
+  font-size:16px;color:#e0c994;letter-spacing:.08em;pointer-events:none;padding:12px;line-height:1.6;
   font-weight:600;background:linear-gradient(135deg,#c8452f,#a83224);
   font-family:var(--font-yan),"Noto Serif SC",serif;
 }
@@ -1377,6 +1377,8 @@ body::before{
 .ld-egg .ld-trigger{font-size:30px;display:inline-block;cursor:pointer;transition:transform .3s;letter-spacing:.4em;background:none;border:none}
 .ld-egg .ld-trigger:active{transform:scale(1.3)}
 .ld-egg .ld-reveal{display:none;margin-top:18px;font-size:15px;color:var(--cinnabar);line-height:2;letter-spacing:.08em}
+.ld-heart{display:inline-block;font-size:44px;color:var(--cinnabar);animation:heartBeat 1.2s ease-in-out infinite;margin-bottom:4px}
+@keyframes heartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}40%{transform:scale(1)}60%{transform:scale(1.18)}80%{transform:scale(1)}}
 .ld-egg .ld-step{font-size:12px;color:var(--ink-faint);letter-spacing:.15em;margin-top:10px}
 /* 同心结 SVG 动画：两条红线从左右汇成结 */
 .ld-egg .knot-wrap{display:none;margin-top:16px;justify-content:center}
@@ -2104,25 +2106,25 @@ if (sessionStorage.getItem('gate_ok') === '1') {
       <div class="dc-footer">
         <!-- [小王子] 城市选择 + Haversine 距离 -->
         <div class="dc-pick">
-          <button class="dc-pick-btn" id="dcPickMe">你的城市：<b id="dcPickMeName">北京</b></button>
+          <button class="dc-pick-btn" id="dcPickMe">你的城市：<b id="dcPickMeName">沈阳</b></button>
           <span class="dc-pick-mid">⇄</span>
-          <button class="dc-pick-btn" id="dcPickTa">TA 的城市：<b id="dcPickTaName">上海</b></button>
+          <button class="dc-pick-btn" id="dcPickTa">小艾的城市：<b id="dcPickTaName">遂宁</b></button>
         </div>
-        <div class="dc-dist" id="dcDist">约 <span class="dc-dist-num" id="dcDistNum">1067</span> 公里</div>
+        <div class="dc-dist" id="dcDist">约 <span class="dc-dist-num" id="dcDistNum">2200</span> 公里</div>
         <div class="dc-dist-sub">可这段距离，我想亲手缩短。</div>
         <!-- [小王子] 两张仿真票券（机票 + 高铁票），随距离轴靠近 -->
         <div class="dc-tickets">
           <div class="dc-ticket dc-ticket-flight" id="dcTicketFlight">
             <div class="tk-stub">
               <div class="tk-airline">FLIGHT</div>
-              <div class="tk-from" id="tkFromA">北京</div>
+              <div class="tk-from" id="tkFromA">沈阳</div>
               <div class="tk-arrow">→</div>
-              <div class="tk-to" id="tkToA">上海</div>
+              <div class="tk-to" id="tkToA">遂宁</div>
             </div>
             <div class="tk-perf"></div>
             <div class="tk-main">
               <div class="tk-row"><span>航班</span><b id="tkFlight">CA8888</b></div>
-              <div class="tk-row"><span>日期</span><b id="tkDateA">2026.12.24</b></div>
+              <div class="tk-row"><span>日期</span><b id="tkDateA">2027.01.16</b></div>
               <div class="tk-row"><span>座位</span><b>12A</b></div>
               <div class="tk-row"><span>登机口</span><b>B12</b></div>
               <div class="tk-barcode"></div>
@@ -2131,14 +2133,14 @@ if (sessionStorage.getItem('gate_ok') === '1') {
           <div class="dc-ticket dc-ticket-train" id="dcTicketTrain">
             <div class="tk-stub">
               <div class="tk-airline">TRAIN</div>
-              <div class="tk-from" id="tkFromB">上海</div>
+              <div class="tk-from" id="tkFromB">遂宁</div>
               <div class="tk-arrow">→</div>
-              <div class="tk-to" id="tkToB">北京</div>
+              <div class="tk-to" id="tkToB">沈阳</div>
             </div>
             <div class="tk-perf"></div>
             <div class="tk-main">
               <div class="tk-row"><span>车次</span><b id="tkTrainNo">G1</b></div>
-              <div class="tk-row"><span>日期</span><b id="tkDateB">2026.12.25</b></div>
+              <div class="tk-row"><span>日期</span><b id="tkDateB">2027.01.17</b></div>
               <div class="tk-row"><span>座位</span><b>08车 05F</b></div>
               <div class="tk-row"><span>检票口</span><b>1A</b></div>
               <div class="tk-barcode"></div>
@@ -2157,7 +2159,7 @@ if (sessionStorage.getItem('gate_ok') === '1') {
             <span class="dc-headlamp"></span>
             <svg class="dc-train-body" viewBox="0 0 52 22"><rect x="4" y="6" width="44" height="10" rx="4" fill="#2e4237" stroke="#1a1a22" stroke-width="1.5"/><rect x="8" y="3" width="20" height="5" rx="2" fill="#c9a86a" stroke="#1a1a22" stroke-width="1"/><circle cx="14" cy="17" r="2.5" fill="#1a1a22"/><circle cx="40" cy="17" r="2.5" fill="#1a1a22"/><path d="M30,16 L46,10" stroke="#c9a86a" stroke-width="1.4"/></svg>
           </div>
-          <div class="dc-track-remain" id="dcTrackRemain">还有 1067 公里</div>
+          <div class="dc-track-remain" id="dcTrackRemain">还有 2200 公里</div>
           <div class="dc-arrive" id="dcArrive">
             距离归零 —— “你为靠近我，走了那么远。”<span class="seal-stamp baiwen verse-seal" style="font-size:10px">近</span>
             <div style="margin-top:8px"><button id="dcRoseAgain" type="button" style="font-size:12px;color:var(--gold-soft);background:transparent;border:1px solid rgba(201,168,106,.4);border-radius:14px;padding:3px 12px;cursor:pointer;letter-spacing:.12em;font-family:inherit">再看大玫瑰 ⟡</button></div>
@@ -2186,7 +2188,7 @@ if (sessionStorage.getItem('gate_ok') === '1') {
       <div class="meet-clock" id="meetClock">
         <span id="meetH">00</span>:<span id="meetM">00</span>:<span id="meetS">00</span>
       </div>
-      <div class="meet-date" id="meetDate">2026年12月24日 · 20:00 · 上海</div>
+      <div class="meet-date" id="meetDate">2027年1月16日 · 17:40 · 遂宁</div>
       <div class="meet-arrive" id="meetArrive">🎉 就是今天！我们见面啦！</div>
     </div>
   </section>
@@ -2218,7 +2220,7 @@ if (sessionStorage.getItem('gate_ok') === '1') {
           </g>
         </svg>
       </div>
-      <div class="muted" style="font-size:13px;letter-spacing:.2em">我们在一起 · 已经</div>
+      <div class="muted" style="font-size:13px;letter-spacing:.2em">我们开始 · 已经</div>
       <div class="big" id="togetherDays">—</div>
       <div class="unit">天</div>
       <div class="taoyao-verse">桃之夭夭，灼灼其华</div>
@@ -2284,7 +2286,7 @@ if (sessionStorage.getItem('gate_ok') === '1') {
     </div>
     <div class="pw-dots" id="pwDots"><!-- JS 注入 --></div>
     <div class="pw-words card" id="pwWords">
-      <div class="pw-words-title">我对 TA 说的话</div>
+      <div class="pw-words-title">我想对你说的话</div>
       <div class="pw-words-body"><span class="ph">—— 在这里写下你想对 TA 说的心里话 ——</span></div>
     </div>
   </section>
@@ -2511,8 +2513,8 @@ if (sessionStorage.getItem('gate_ok') === '1') {
         <span class="seal-stamp baiwen knot-seal">结</span>
       </div>
       <div class="ld-reveal" id="ldReveal">
-        ✦ 你解开了这个结<br>
-        <span id="ldSecret">在这里写下只有你们懂的悄悄话 / 见面暗号</span>
+        <span class="ld-heart">❤</span><br>
+        <span id="ldSecret">爱你</span>
       </div>
     </div>
   </section>
@@ -2534,7 +2536,7 @@ if (sessionStorage.getItem('gate_ok') === '1') {
     <!-- [L3-4] 摇一摇落花瓣 -->
     <button class="shake-btn" id="shakeBtn" aria-label="摇一摇落花瓣">摇一摇 · 落花</button>
     <div style="height:8px"></div>
-    只属于 <span class="ph">TA的名字</span> 与 <span class="ph">你的名字</span> 的秘密 · 谨以此刻，铭记此生<br>
+    只属于小艾和小涵的秘密 · 谨以此刻，铭记此生<br>
     <span class="seal-stamp sm baiwen" style="margin-top:16px">生<br>辰</span>
     <div class="footer-final" id="footerFinal">但愿人长久，千里共婵娟</div>
     <div class="footer-littleprince">真正重要的东西，用眼睛是看不见的。</div>
@@ -2592,9 +2594,9 @@ if (sessionStorage.getItem('gate_ok') === '1') {
     <div class="gift-letter-3d" id="giftLetter3d">
       <div class="letter-body">
         <div class="letter-title">见字如面</div>
-        <div class="salute">亲爱的 <span class="ph">TA的名字</span>：</div>
+        <div class="salute">亲爱的小艾宝贝，</div>
         <div class="ph" style="display:block;padding:14px;text-align:center;margin:8px 0">—— 这封信的正文，请由你亲笔写下 ——<br>想对TA说的第一句话、遇见的心动、<br>这一路走来的感谢，都写在这里吧。</div>
-        <div class="sign">—— 永远爱你的 <span class="name ph">你的名字</span> 敬上<br><span class="faint" style="font-size:12px">于 <span class="ph">某个日子</span></span><br><span class="seal-stamp sm baiwen gb-seal" style="margin-top:14px">某<br>印</span></div>
+        <div class="sign">—— 永远爱你的 <span class="name">小涵</span> 敬上<br><span class="faint" style="font-size:12px">于 <span class="ph">某个日子</span></span><br><span class="seal-stamp sm baiwen gb-seal" style="margin-top:14px">某<br>印</span></div>
       </div>
     </div>
   </div>
@@ -2606,9 +2608,9 @@ if (sessionStorage.getItem('gate_ok') === '1') {
   <div class="letter-float">
     <div class="handletter" id="letterPaper">
       <div class="hl-peace">平<br>安</div>
-      <p>亲爱的 <span class="ph">TA的名字</span>：</p>
+      <p>亲爱的小艾宝贝，</p>
       <p style="margin-top:12px"><span class="ph">—— 请在这里写下你的手写信全文 ——</span></p>
-      <p class="hl-sign"><span class="ph">你的名字</span><br><span class="faint" style="font-size:12px">某年某月某日</span><br><span class="seal-stamp sm baiwen" style="margin-top:14px">某<br>印</span></p>
+      <p class="hl-sign"><span>小涵</span><br><span class="faint" style="font-size:12px">某年某月某日</span><br><span class="seal-stamp sm baiwen" style="margin-top:14px">某<br>印</span></p>
     </div>
   </div>
 </div>
@@ -2629,9 +2631,9 @@ window.addEventListener('error', function(ev){
 });
 
 const DATA = {
-  names: { me: "你的名字", ta: "TA的名字" },
-  startDate: "2020-01-01",       // ← 请改成你们在一起的日子
-  nextAnniversary: "下一次纪念日（请补充）",
+  names: { me: "小涵", ta: "小艾" },
+  startDate: "2026-03-25",       // 开始的日子
+  nextAnniversary: "2027年3月25日",
 
   album: [
     { src: "", cap: "第一张合影（请补充图片）" },
@@ -2642,20 +2644,15 @@ const DATA = {
     { src: "", cap: "慢慢填满（请补充图片）" },
   ],
 
-  wordsToTa: "—— 在这里写下你想对 TA 说的心里话（请补充）——",
+  wordsToTa: "我非常非常想你，特别是在学习的间隙。我觉得这个世界上除了你和学习，什么都不存在了。你也这样想我吗？",
 
   // 拉红线抽出的「对 TA 说的话」（专属记忆句，可自由增删）
   lotWords: [
-    "我想你了",
-    "今天也最喜欢你",
-    "下次见面，先抱一下",
-    "你一笑，天就晴了",
-    "早点睡，我在你梦里",
-    "如果你驯服了我，我们就会彼此需要。",
+    "你想知道我对你的爱是什么吗？就是从心底里喜欢你，觉得你的一举一动都很可爱，不高兴你比喜欢我更喜欢别人。你要喜欢别人了我会哭，但是还是喜欢你。",
   ],
 
   // 拉红线三支玫瑰集齐后，礼物盒里的心意文案
-  giftReveal: "—— 这里藏着一份心意，等你亲笔写下（请补充）——",
+  giftReveal: "你想知道我对你的爱是什么吗？就是从心底里喜欢你，觉得你的一举一动都很可爱，不高兴你比喜欢我更喜欢别人。你要喜欢别人了我会哭，但是还是喜欢你。",
 
   timeline: [
     { date: "某年某月", text: "我们第一次见面（请补充时间与故事）", img: "" },   // img 可留空，也可填照片地址
@@ -2666,11 +2663,11 @@ const DATA = {
   ],
 
   bucket: [
-    "一起去看一场日出（可改）",
-    "一起旅行到一个陌生城市（可改）",
-    "一起做一顿完整的饭（可改）",
-    "一起看一次流星雨（可改）",
-    "一起拍一组正式的情侣照（可改）",
+    "一起去看一场日出",
+    "一起旅行到一个陌生城市",
+    "一起做一顿完整的饭",
+    "一起看一次流星雨",
+    "一起拍一组正式的情侣照",
   ],
 
   // 四张刮刮卡奖品（红底金文字）
@@ -2678,15 +2675,15 @@ const DATA = {
     "凭此券，换一个拥抱",
     "凭此券，换一次亲自下厨",
     "凭此券，换一场陪你看的电影",
-    "凭此券，换一个说走就走的周末",
+    "凭此券，换一个说走就走的旅行",
   ],
 
   songs: [
-    { t: "歌曲名（请补充）", a: "演唱者", src: "", qipai: "点绛唇" },
-    { t: "歌曲名（请补充）", a: "演唱者", src: "", qipai: "鹧鸪天" },
-    { t: "歌曲名（请补充）", a: "演唱者", src: "", qipai: "蝶恋花" },
-    { t: "歌曲名（请补充）", a: "演唱者", src: "", qipai: "长相思" },
-    { t: "歌曲名（请补充）", a: "演唱者", src: "", qipai: "鹊桥仙" },
+    { t: "The moment", a: "孙燕姿", src: "", qipai: "点绛唇" },
+    { t: "答案", a: "冒海东 & 徐丽东", src: "", qipai: "鹧鸪天" },
+    { t: "词不达意", a: "林忆莲", src: "", qipai: "蝶恋花" },
+    { t: "猛犸", a: "后海大鲨鱼", src: "", qipai: "长相思" },
+    { t: "天外来物", a: "薛之谦", src: "", qipai: "鹊桥仙" },
   ],
 
   quotes: [
@@ -2701,48 +2698,48 @@ const DATA = {
   ],
 
   wishes: [
-    "希望 TA 每天都能开开心心（可改）",
-    "希望我们能去更多地方看看（可改）",
-    "希望 TA 的每一个愿望都能实现（可改）",
+    "希望小艾每天都能开开心心",
+    "希望我们能去更多地方看看",
+    "希望小艾的每一个愿望都能实现",
   ],
 
   promises: [
-    "无论何时，我都会站在你身边（可改）",
-    "每年的今天，我都会记得（可改）",
-    "遇到分歧时，先抱抱再说（可改）",
+    "无论何时，我都会站在你身边",
+    "每年的今天，我都会记得",
+    "遇到分歧时，先抱抱再说",
   ],
 
   gifts: [
-    { icon: "💌", name: "一封手写信", desc: "写满了心里话", secret: "信就藏在你枕头下，去看看吧。" },
-    { icon: "🎁", name: "一份礼物", desc: "藏在某个地方", secret: "礼物在书桌左边第二个抽屉里。" },
-    { icon: "🍜", name: "一顿亲手做的饭", desc: "只为你", secret: "下周的某个晚上，我下厨给你做最爱吃的。" },
+    { icon: "💌", name: "一封手写信", desc: "写满了心里话", secret: "好的，你可以看我给你写的信了。" },
+    { icon: "🎁", name: "一份礼物", desc: "藏在某个地方", secret: "还在路上……" },
+    { icon: "🍜", name: "一日仆人兑换券", desc: "只为你", secret: "凭此券，让小涵当一天你的专属仆人，端茶倒水都听你的。" },
     { icon: "🎫", name: "一张心愿券", desc: "随时可以兑换", secret: "凭此券可兑换任意一个愿望，不限时。" },
   ],
 
   stats: [
-    { n: "—", unit: "", l: "在一起的天数" },
-    { n: "—", unit: "", l: "说过的晚安" },
-    { n: "—", unit: "", l: "一起看过的电影" },
-    { n: "—", unit: "", l: "一起走过的城市" },
+    { n: "2026年3月25日", unit: "", l: "开始的日子" },
+    { n: "《给阿嬷的情书》、《群星闪耀时》", unit: "", l: "一起看过的电影" },
   ],
 
   quiz: [
-    { q: "TA 最喜欢的颜色是？", opts: ["红色", "蓝色", "绿色", "黑色"], a: 0 },
-    { q: "我们第一次约会去了哪里？", opts: ["电影院", "公园", "咖啡馆", "商场"], a: 1 },
-    { q: "TA 最害怕的东西是？", opts: ["蛇", "蜘蛛", "高", "黑"], a: 2 },
-    { q: "TA 的生日是几月？", opts: ["1月", "6月", "9月", "12月"], a: 2 },
+    { q: "我最喜欢的颜色是？", opts: ["红色", "蓝色", "绿色", "黑色"], a: 1 },
+    { q: "我最讨厌吃的食物是？", opts: ["香菜", "苦瓜", "鱼", "胡萝卜"], a: 2 },
+    { q: "我最喜欢小艾对我做什么事情？", opts: ["亲亲", "摸摸头", "抱抱", "牵牵手"], a: 2 },
+    { q: "我最喜欢的人是？", opts: ["朋友", "同学", "小艾", "偶像"], a: 2 },
   ],
 
-  easter: "这里是你想藏起来的那句悄悄话（请补充）",
+  easter: "爱你",
 
   audio: { src: "", name: "我们的歌（请补充音频文件）" },
 
   // ============ 异地专属配置（请按需修改） ============
   cities: {
-    me:  { name: "北京", lat: 39.90, lng: 116.40 },   // 你的城市 + 经纬度（用于算距离）
-    ta:  { name: "上海", lat: 31.23, lng: 121.47 },   // TA 的城市 + 经纬度
-    dist: "约 1067 公里",   // 两城距离（文字描述即可，会被 Haversine 实时覆盖）
+    me:  { name: "沈阳", lat: 41.80, lng: 123.43 },   // 你的城市 + 经纬度（用于算距离）
+    ta:  { name: "遂宁", lat: 30.50, lng: 105.57 },   // 她的城市 + 经纬度
+    dist: "约 2200 公里",   // 两城距离（文字描述即可，会被 Haversine 实时覆盖）
     presets: [   // 预设城市列表（含经纬度，供城市选择）
+      { name: "沈阳", lat: 41.80, lng: 123.43 },
+      { name: "遂宁", lat: 30.50, lng: 105.57 },
       { name: "北京", lat: 39.90, lng: 116.40 },
       { name: "上海", lat: 31.23, lng: 121.47 },
       { name: "广州", lat: 23.13, lng: 113.26 },
@@ -2760,7 +2757,7 @@ const DATA = {
       { name: "青岛", lat: 36.07, lng: 120.38 },
     ],
   },
-  meetDate: "2026-12-24 20:00",   // ← 下次见面的日期时间（格式：YYYY-MM-DD HH:mm）
+  meetDate: "2027-01-16 17:40",   // 下次见面的日期时间（格式：YYYY-MM-DD HH:mm）
   lastMeetDate: "2026-06-01",     // [优化] ← 上次见面的日期，用于计算等待进度起点
 };
 
@@ -2942,7 +2939,7 @@ function renderAlbum(){
       <div class="pw-card pw-rose" data-i="${item.i}">
         <div class="rose-glow"></div>
         <div class="rose-holder">${ROSE_SVG}</div>
-        <div class="rose-quote">你在你的玫瑰花身上耗费的时间，使得你的玫瑰花变得如此重要。</div>
+        <div class="rose-quote">也许世界上有五千朵和你一模一样的玫瑰，但只有你是我独一无二的玫瑰。</div>
         <span class="rose-seal seal-stamp baiwen verse-seal" style="font-size:9px">玫</span>
       </div>`;
     }
@@ -3140,7 +3137,7 @@ function renderTimeline(){
   function princeToItem(it){
     if(!prince) return;
     prince.classList.add("flying");
-    const parent = prince.offsetParent || timelineList.parentElement;
+    const parent = prince.parentElement || timelineList.parentElement;
     const parentRect = parent.getBoundingClientRect();
     const itemRect = it.getBoundingClientRect();
     const targetTop = itemRect.top - parentRect.top + itemRect.height/2 - 24;
@@ -3296,7 +3293,7 @@ const STAR_WORDS = [
   "第一次想你",
   "第一次吵架",
   "第一次和好",
-  "决定是你",
+  "我爱你",
 ];
 /* 五角星 path（10 点：外5 + 内5），内径比控制胖瘦，rot 控制微旋转 */
 function starPath(cx, cy, outerR, innerRatio, rot){
@@ -4501,7 +4498,7 @@ const meetM = document.getElementById("meetM");
 const meetS = document.getElementById("meetS");
 if(DATA.meetDate){
   const d = new Date(DATA.meetDate.replace(" ", "T"));
-  const fmt = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 · ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} · 上海`;
+  const fmt = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 · ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} · 遂宁`;
   meetDateEl.textContent = fmt;
 }
 let meetAnimated = false;
