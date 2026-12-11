@@ -20,9 +20,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css"></noscript>
 <style>
 /* ============ 中式非遗 · 墨绿黛绿 + 颜体书法 ============ */
 /* [R4-1] 颜体回退栈：Aa净颜(若加载) → 楷体体系 → 宋体兜底 */
@@ -1926,6 +1926,23 @@ body.farewell-active #farewell::before{background:rgba(0,0,0,.5)}
   <input id="gateInput" type="password" style="padding:10px 16px;border-radius:8px;border:1px solid #3d5447;background:#2e4237;color:#f0e9d8;text-align:center;letter-spacing:.3em;width:180px" />
   <button id="gateBtn" style="padding:10px 24px;border-radius:8px;border:1px solid #c8452f;background:#c8452f;color:#fff;cursor:pointer">进入</button>
 </div>
+
+<script>
+/* 密码门（独立脚本，尽早执行，不受主脚本影响） */
+const PW = '520';
+document.getElementById('gateBtn').addEventListener('click', () => {
+  if (document.getElementById('gateInput').value === PW) {
+    document.getElementById('gate').style.display = 'none';
+    sessionStorage.setItem('gate_ok', '1');
+  } else {
+    document.getElementById('gateInput').value = '';
+    document.getElementById('gateInput').placeholder = '不对，再想想';
+  }
+});
+if (sessionStorage.getItem('gate_ok') === '1') {
+  document.getElementById('gate').style.display = 'none';
+}
+</script>
 
 <!-- [L1-1] 三层景深：远景远山 + 近景微粒 -->
 <div class="far-layer" id="farLayer"></div>
@@ -5014,21 +5031,6 @@ renderGifts();
 renderDaysStats();
 renderQuiz();
 renderQuote();
-
-/* 密码门：输入暗号进入 */
-const PW = '520';
-document.getElementById('gateBtn')?.addEventListener('click', () => {
-  if (document.getElementById('gateInput').value === PW) {
-    document.getElementById('gate').style.display = 'none';
-    sessionStorage.setItem('gate_ok', '1');
-  } else {
-    document.getElementById('gateInput').value = '';
-    document.getElementById('gateInput').placeholder = '不对，再想想';
-  }
-});
-if (sessionStorage.getItem('gate_ok') === '1') {
-  document.getElementById('gate').style.display = 'none';
-}
 </script>
 
 <!-- 1.1 隐藏重置按钮：连点 5 次清空 birthday_ 记忆（可重播入口） -->
