@@ -1291,12 +1291,18 @@ body::before{
   transform:rotate(-8deg);box-shadow:inset 0 0 0 1px rgba(246,234,208,.4);
 }
 /* [R4-3] 撕票：存根沿打孔线撕下旋转飘落，主券下沉 */
-.dc-ticket .tk-stub{transition:opacity .3s ease, transform .6s cubic-bezier(.4,0,.2,1)}
+.dc-ticket .tk-stub{transform-origin:left top}
 .dc-ticket .tk-main{transition:transform .25s ease}
-.dc-ticket.torn .tk-stub{opacity:0;transform:translateX(-34px) translateY(46px) rotateZ(-38deg) scale(.7)}
+.dc-ticket.torn .tk-stub{animation:stubTear .95s cubic-bezier(.25,.7,.4,1) forwards}
 .dc-ticket.torn .tk-main{transform:translateY(3px) scale(1.03)}
 .dc-ticket.torn{transition:transform .5s ease, opacity .5s ease}
 .dc-ticket.torn{transform:scale(.6)}
+@keyframes stubTear{
+  0%{opacity:1;transform:translate(0,0) rotateZ(0) scale(1)}
+  25%{opacity:1;transform:translate(-10px,4px) rotateZ(-14deg) scale(.98)}
+  60%{opacity:1;transform:translate(-34px,30px) rotateZ(-40deg) scale(.82)}
+  100%{opacity:0;transform:translate(-58px,78px) rotateZ(-58deg) scale(.7)}
+}
 
 /* ============ 异地 · 双城距离轨道（时差模块已删除） ============ */
 
@@ -2615,7 +2621,7 @@ if (localStorage.getItem('gate_ok') === '1') {
 <div class="ld-popup" id="ldPopup">
   <button class="ld-popup-close" id="ldPopupClose">×</button>
   <div class="ld-heart-wrap">
-    <span class="ld-heart">❤</span>
+    <span class="ld-heart"><svg viewBox="0 0 100 90" style="width:86px;height:78px" aria-hidden="true"><defs><radialGradient id="ldHeartGrad" cx="35%" cy="28%" r="85%"><stop offset="0%" stop-color="#ffb0a6"/><stop offset="38%" stop-color="#ee4b40"/><stop offset="78%" stop-color="#c01f17"/><stop offset="100%" stop-color="#8a100b"/></radialGradient></defs><path d="M50,85 C24,64 8,45 8,26 C8,13 17,5 28,5 C36,5 44,9 50,16 C56,9 64,5 72,5 C83,5 92,13 92,26 C92,45 76,64 50,85 Z" fill="url(#ldHeartGrad)"/><ellipse cx="30" cy="19" rx="13" ry="7" fill="rgba(255,255,255,.45)" transform="rotate(-22 30 19)"/><ellipse cx="26" cy="15" rx="5" ry="2.6" fill="rgba(255,255,255,.75)" transform="rotate(-22 26 15)"/><path d="M50,85 C24,64 8,45 8,26 C8,13 17,5 28,5 C36,5 44,9 50,16 C56,9 64,5 72,5 C83,5 92,13 92,26 C92,45 76,64 50,85 Z" fill="none" stroke="rgba(120,20,14,.55)" stroke-width="1.4"/></svg></span>
     <span class="ld-orbit"></span>
     <span class="ld-orbit ld-orbit-2"></span>
   </div>
