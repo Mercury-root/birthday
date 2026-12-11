@@ -493,7 +493,7 @@ body::before{
 .timeline{position:relative;padding:0}
 /* [R4-6] 小王子拿气球，沿轴线飞行 */
 .little-prince{
-  position:absolute;left:50%;top:0;transform:translateX(-50%);
+  position:absolute !important;left:50%;top:0;transform:translateX(-50%);
   width:32px;height:48px;z-index:5;pointer-events:none;
   transition:top .8s cubic-bezier(.4,0,.2,1);
 }
@@ -1380,11 +1380,11 @@ body::before{
 .ld-popup.show{display:flex}
 .ld-popup-close{position:absolute;top:18px;right:22px;font-size:30px;color:var(--ink);background:none;border:none;cursor:pointer;line-height:1}
 .ld-heart-wrap{position:relative;display:inline-block;width:150px;height:150px}
-.ld-heart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:78px;line-height:1;filter:drop-shadow(0 0 22px rgba(255,90,70,.85)) drop-shadow(0 0 55px rgba(255,60,50,.5));animation:heartBeat 1.15s ease-in-out infinite}
-.ld-orbit{position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(224,201,148,.35);animation:orbitSpin 5s linear infinite}
-.ld-orbit::before,.ld-orbit::after{content:"";position:absolute;top:50%;left:50%;border-radius:50%}
-.ld-orbit::before{width:8px;height:8px;background:#fff6d0;box-shadow:0 0 12px 3px rgba(255,246,208,.9);transform:translate(-50%,-50%) translateY(-79px)}
-.ld-orbit::after{width:5px;height:5px;background:var(--gold-soft);box-shadow:0 0 9px rgba(224,201,148,.9);transform:translate(-50%,-50%) translateY(76px)}
+.ld-heart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:78px;line-height:1;filter:drop-shadow(0 0 22px rgba(255,90,70,.9)) drop-shadow(0 0 55px rgba(255,60,50,.55)) drop-shadow(0 0 95px rgba(255,60,50,.35));animation:heartBeat 1.15s ease-in-out infinite}
+.ld-orbit{position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(224,201,148,.4);animation:orbitSpin 5s linear infinite}
+.ld-orbit.ld-orbit-2{inset:-22px;border-color:rgba(224,201,148,.16);animation:orbitSpin 8.5s linear infinite reverse}
+.ld-orbit::before{content:"";position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#fff6d0;transform:translate(-50%,-50%);box-shadow:0 0 8px 2px rgba(255,246,208,.95),0 -80px 0 0 #fff6d0,57px -57px 0 0 #e0c994,80px 0 0 0 #fff6d0,57px 57px 0 0 #e0c994,0 80px 0 0 #fff6d0,-57px 57px 0 0 #e0c994,-80px 0 0 0 #fff6d0,-57px -57px 0 0 #e0c994}
+.ld-orbit-2::before{content:"";position:absolute;top:50%;left:50%;width:3px;height:3px;border-radius:50%;background:var(--gold-soft);transform:translate(-50%,-50%);box-shadow:0 0 6px 1px rgba(224,201,148,.9),0 -60px 0 0 rgba(255,246,208,.7),60px 0 0 0 rgba(224,201,148,.6),0 60px 0 0 rgba(255,246,208,.7),-60px 0 0 0 rgba(224,201,148,.6)}
 @keyframes orbitSpin{to{transform:rotate(360deg)}}
 .ld-ai{font-size:clamp(44px,10vw,64px);color:var(--cinnabar);letter-spacing:.22em;font-family:var(--font-yan),"Noto Serif SC",serif;text-shadow:0 0 18px rgba(200,69,47,.65);margin-top:20px}
 @keyframes heartBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.25)}40%{transform:scale(1)}60%{transform:scale(1.18)}80%{transform:scale(1)}}
@@ -2133,7 +2133,7 @@ if (localStorage.getItem('gate_ok') === '1') {
             <div class="tk-perf"></div>
             <div class="tk-main">
               <div class="tk-row"><span>航班</span><b id="tkFlight">CA8888</b></div>
-              <div class="tk-row"><span>日期</span><b id="tkDateA">2026.12.14</b></div>
+              <div class="tk-row"><span>日期</span><b id="tkDateA">2027.01.16</b></div>
               <div class="tk-row"><span>座位</span><b>12A</b></div>
               <div class="tk-row"><span>登机口</span><b>B12</b></div>
               <div class="tk-barcode"></div>
@@ -2149,7 +2149,7 @@ if (localStorage.getItem('gate_ok') === '1') {
             <div class="tk-perf"></div>
             <div class="tk-main">
               <div class="tk-row"><span>车次</span><b id="tkTrainNo">G1</b></div>
-              <div class="tk-row"><span>日期</span><b id="tkDateB">2026.12.14</b></div>
+              <div class="tk-row"><span>日期</span><b id="tkDateB">2027.01.17</b></div>
               <div class="tk-row"><span>座位</span><b>08车 05F</b></div>
               <div class="tk-row"><span>检票口</span><b>1A</b></div>
               <div class="tk-barcode"></div>
@@ -2197,7 +2197,7 @@ if (localStorage.getItem('gate_ok') === '1') {
       <div class="meet-clock" id="meetClock">
         <span id="meetH">00</span>:<span id="meetM">00</span>:<span id="meetS">00</span>
       </div>
-      <div class="meet-date" id="meetDate">2026年12月14日 · 17:40 · 遂宁</div>
+      <div class="meet-date" id="meetDate">2027年1月16日 · 17:40 · 遂宁</div>
       <div class="meet-arrive" id="meetArrive">🎉 就是今天！我们见面啦！</div>
     </div>
   </section>
@@ -2592,7 +2592,7 @@ if (localStorage.getItem('gate_ok') === '1') {
         <div class="letter-title">见字如面</div>
         <div class="salute">亲爱的小艾宝贝，</div>
         <div class="ph" style="display:block;padding:14px;text-align:center;margin:8px 0">—— 这封信的正文，请由你亲笔写下 ——<br>想对TA说的第一句话、遇见的心动、<br>这一路走来的感谢，都写在这里吧。</div>
-        <div class="sign">—— 永远爱你的 <span class="name">小涵</span> 敬上<br><span class="faint" style="font-size:12px">于 <span class="ph">某个日子</span></span><br><span class="seal-stamp sm baiwen" style="margin-top:14px"><svg viewBox="0 0 40 48" style="width:22px;height:26px" xmlns="http://www.w3.org/2000/svg"><path d="M20,44 C19,32 21,24 20,16" fill="none" stroke="#5a7a5a" stroke-width="2.5" stroke-linecap="round"/><path d="M20,34 C14,31 12,27 17,25 C19,27 20,30 20,34 Z" fill="#5a7a5a"/><path d="M20,28 C26,25 28,21 23,19 C21,21 20,24 20,28 Z" fill="#5a7a5a"/><circle cx="20" cy="13" r="8" fill="#c8452f"/><path d="M20,13 C15,13 14,8 17,6 C20,8 20,11 20,13 Z" fill="#e8a08a"/><path d="M20,13 C25,13 26,8 23,6 C20,8 20,11 20,13 Z" fill="#e8a08a"/><circle cx="20" cy="11" r="2.5" fill="#f5c2b8"/></svg></span></div>
+        <div class="sign">—— 永远爱你的 <span class="name">小涵</span> 敬上<br><span class="faint" style="font-size:12px">于 2026年12月14日</span><br><span class="seal-stamp sm baiwen" style="margin-top:14px"><svg viewBox="0 0 40 48" style="width:22px;height:26px" xmlns="http://www.w3.org/2000/svg"><path d="M20,44 C19,32 21,24 20,16" fill="none" stroke="#5a7a5a" stroke-width="2.5" stroke-linecap="round"/><path d="M20,34 C14,31 12,27 17,25 C19,27 20,30 20,34 Z" fill="#5a7a5a"/><path d="M20,28 C26,25 28,21 23,19 C21,21 20,24 20,28 Z" fill="#5a7a5a"/><circle cx="20" cy="13" r="8" fill="#c8452f"/><path d="M20,13 C15,13 14,8 17,6 C20,8 20,11 20,13 Z" fill="#e8a08a"/><path d="M20,13 C25,13 26,8 23,6 C20,8 20,11 20,13 Z" fill="#e8a08a"/><circle cx="20" cy="11" r="2.5" fill="#f5c2b8"/></svg></span></div>
       </div>
     </div>
   </div>
@@ -2606,7 +2606,7 @@ if (localStorage.getItem('gate_ok') === '1') {
       <div class="hl-peace">平<br>安</div>
       <p>亲爱的小艾宝贝，</p>
       <p style="margin-top:12px"><span class="ph">—— 请在这里写下你的手写信全文 ——</span></p>
-      <p class="hl-sign"><span>小涵</span><br><span class="faint" style="font-size:12px">某年某月某日</span><br><span class="seal-stamp sm baiwen" style="margin-top:14px"><svg viewBox="0 0 40 48" style="width:22px;height:26px" xmlns="http://www.w3.org/2000/svg"><path d="M20,44 C19,32 21,24 20,16" fill="none" stroke="#5a7a5a" stroke-width="2.5" stroke-linecap="round"/><path d="M20,34 C14,31 12,27 17,25 C19,27 20,30 20,34 Z" fill="#5a7a5a"/><path d="M20,28 C26,25 28,21 23,19 C21,21 20,24 20,28 Z" fill="#5a7a5a"/><circle cx="20" cy="13" r="8" fill="#c8452f"/><path d="M20,13 C15,13 14,8 17,6 C20,8 20,11 20,13 Z" fill="#e8a08a"/><path d="M20,13 C25,13 26,8 23,6 C20,8 20,11 20,13 Z" fill="#e8a08a"/><circle cx="20" cy="11" r="2.5" fill="#f5c2b8"/></svg></span></p>
+      <p class="hl-sign"><span>小涵</span><br><span class="faint" style="font-size:12px">2026年12月14日</span><br><span class="seal-stamp sm baiwen" style="margin-top:14px"><svg viewBox="0 0 40 48" style="width:22px;height:26px" xmlns="http://www.w3.org/2000/svg"><path d="M20,44 C19,32 21,24 20,16" fill="none" stroke="#5a7a5a" stroke-width="2.5" stroke-linecap="round"/><path d="M20,34 C14,31 12,27 17,25 C19,27 20,30 20,34 Z" fill="#5a7a5a"/><path d="M20,28 C26,25 28,21 23,19 C21,21 20,24 20,28 Z" fill="#5a7a5a"/><circle cx="20" cy="13" r="8" fill="#c8452f"/><path d="M20,13 C15,13 14,8 17,6 C20,8 20,11 20,13 Z" fill="#e8a08a"/><path d="M20,13 C25,13 26,8 23,6 C20,8 20,11 20,13 Z" fill="#e8a08a"/><circle cx="20" cy="11" r="2.5" fill="#f5c2b8"/></svg></span></p>
     </div>
   </div>
 </div>
@@ -2617,6 +2617,7 @@ if (localStorage.getItem('gate_ok') === '1') {
   <div class="ld-heart-wrap">
     <span class="ld-heart">❤</span>
     <span class="ld-orbit"></span>
+    <span class="ld-orbit ld-orbit-2"></span>
   </div>
   <div class="ld-ai" id="ldSecret">爱你</div>
 </div>
@@ -2638,8 +2639,8 @@ window.addEventListener('error', function(ev){
 
 const DATA = {
   names: { me: "小涵", ta: "小艾" },
-  startDate: "2026-12-14",       // 开始的日子
-  nextAnniversary: "2026年12月14日",
+  startDate: "2026-03-25",       // 开始的日子
+  nextAnniversary: "2027年3月25日",
 
   album: [
     { src: "", cap: "第一张合影（请补充图片）" },
@@ -2723,7 +2724,7 @@ const DATA = {
   ],
 
   stats: [
-    { n: "2026年12月14日", unit: "", l: "开始的日子" },
+    { n: "2026年3月25日", unit: "", l: "开始的日子" },
     { n: "《给阿嬷的情书》、《群星闪耀时》", unit: "", l: "一起看过的电影" },
   ],
 
@@ -2763,8 +2764,8 @@ const DATA = {
       { name: "青岛", lat: 36.07, lng: 120.38 },
     ],
   },
-  meetDate: "2026-12-14 17:40",   // 下次见面的日期时间（格式：YYYY-MM-DD HH:mm）
-  lastMeetDate: "2026-12-14",     // [优化] ← 上次见面的日期，用于计算等待进度起点
+  meetDate: "2027-01-16 17:40",   // 下次见面的日期时间（格式：YYYY-MM-DD HH:mm）
+  lastMeetDate: "2026-06-01",     // [优化] ← 上次见面的日期，用于计算等待进度起点
 };
 
 /* ================= 渲染占位与基础数据 ================= */
