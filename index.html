@@ -1302,8 +1302,11 @@ body::before{
 .dc-ticket.torn .tk-main{transform:translateY(4px) scale(1.04)}
 @keyframes stubTear{
   0%{opacity:1;transform:translate(0,0) rotateZ(0) scale(1)}
-  35%{opacity:1;transform:translate(-8px,6px) rotateZ(-14deg) scale(.97)}
-  100%{opacity:1;transform:translate(-44px,66px) rotateZ(-48deg) scale(.8)}
+  20%{opacity:1;transform:translate(-6px,3px) rotateZ(-8deg) scale(.99)}
+  55%{opacity:1;transform:translate(-26px,24px) rotateZ(-42deg) scale(.9)}
+  80%{opacity:1;transform:translate(-44px,62px) rotateZ(-74deg) scale(.8)}
+  92%{opacity:1;transform:translate(-40px,54px) rotateZ(-70deg) scale(.8)}
+  100%{opacity:1;transform:translate(-42px,58px) rotateZ(-72deg) scale(.8)}
 }
 
 /* ============ 异地 · 双城距离轨道（时差模块已删除） ============ */
@@ -1388,7 +1391,7 @@ body::before{
 .ld-popup.show{display:flex}
 .ld-popup-close{position:absolute;top:18px;right:22px;font-size:30px;color:var(--ink);background:none;border:none;cursor:pointer;line-height:1}
 .ld-heart-wrap{position:relative;display:inline-block;width:150px;height:150px}
-.ld-heart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:78px;line-height:1;filter:drop-shadow(0 0 22px rgba(255,90,70,.9)) drop-shadow(0 0 55px rgba(255,60,50,.55)) drop-shadow(0 0 95px rgba(255,60,50,.35));animation:heartBeat 1.15s ease-in-out infinite}
+.ld-heart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:78px;line-height:1;filter:drop-shadow(0 0 22px rgba(255,120,180,.9)) drop-shadow(0 0 55px rgba(255,90,160,.55)) drop-shadow(0 0 95px rgba(255,80,150,.35));animation:heartBeat 1.15s ease-in-out infinite}
 .ld-orbit{position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(224,201,148,.4);animation:orbitSpin 5s linear infinite}
 .ld-orbit.ld-orbit-2{inset:-22px;border-color:rgba(224,201,148,.16);animation:orbitSpin 8.5s linear infinite reverse}
 .ld-orbit::before{content:"";position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#fff6d0;transform:translate(-50%,-50%);box-shadow:0 0 8px 2px rgba(255,246,208,.95),0 -80px 0 0 #fff6d0,57px -57px 0 0 #e0c994,80px 0 0 0 #fff6d0,57px 57px 0 0 #e0c994,0 80px 0 0 #fff6d0,-57px 57px 0 0 #e0c994,-80px 0 0 0 #fff6d0,-57px -57px 0 0 #e0c994}
@@ -2625,7 +2628,7 @@ if (localStorage.getItem('gate_ok') === '1') {
 <div class="ld-popup" id="ldPopup">
   <button class="ld-popup-close" id="ldPopupClose">×</button>
   <div class="ld-heart-wrap">
-    <span class="ld-heart"><svg viewBox="0 0 100 90" style="width:92px;height:84px" aria-hidden="true"><defs><radialGradient id="ldHeartGrad2" cx="36%" cy="27%" r="88%"><stop offset="0%" stop-color="#ffc9c0"/><stop offset="30%" stop-color="#f55345"/><stop offset="68%" stop-color="#c51f17"/><stop offset="100%" stop-color="#7a0c08"/></radialGradient><pattern id="ldGrain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(255,255,255,.22)"/><circle cx="3.6" cy="3.6" r="0.7" fill="rgba(70,0,0,.28)"/><circle cx="3" cy="0.6" r="0.5" fill="rgba(255,255,255,.14)"/></pattern></defs><path d="M50,85 C24,64 8,45 8,26 C8,13 17,5 28,5 C36,5 44,9 50,16 C56,9 64,5 72,5 C83,5 92,13 92,26 C92,45 76,64 50,85 Z" fill="url(#ldHeartGrad2)"/><path d="M50,85 C24,64 8,45 8,26 C8,13 17,5 28,5 C36,5 44,9 50,16 C56,9 64,5 72,5 C83,5 92,13 92,26 C92,45 76,64 50,85 Z" fill="url(#ldGrain)"/><ellipse cx="29" cy="18" rx="13" ry="7" fill="rgba(255,255,255,.4)" transform="rotate(-22 29 18)"/><ellipse cx="25" cy="14" rx="5.5" ry="2.8" fill="rgba(255,255,255,.7)" transform="rotate(-22 25 14)"/><path d="M50,85 C24,64 8,45 8,26 C8,13 17,5 28,5 C36,5 44,9 50,16 C56,9 64,5 72,5 C83,5 92,13 92,26 C92,45 76,64 50,85 Z" fill="none" stroke="rgba(120,20,14,.5)" stroke-width="1.2"/></svg></span>
+    <span class="ld-heart"><svg viewBox="0 0 100 90" style="width:92px;height:84px" aria-hidden="true"><defs><radialGradient id="ldHeartGrad2" cx="36%" cy="27%" r="88%"><stop offset="0%" stop-color="#ffe3ee"/><stop offset="28%" stop-color="#ff8fbe"/><stop offset="64%" stop-color="#ef4a8e"/><stop offset="100%" stop-color="#a91a55"/></radialGradient><pattern id="ldGrain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(255,255,255,.25)"/><circle cx="3.6" cy="3.6" r="0.7" fill="rgba(120,0,50,.3)"/><circle cx="3" cy="0.6" r="0.5" fill="rgba(255,255,255,.16)"/></pattern></defs><path d="M50,85 C24,64 8,45 8,26 C8,13 17,5 28,5 C36,5 44,9 50,16 C56,9 64,5 72,5 C83,5 92,13 92,26 C92,45 76,64 50,85 Z" fill="url(#ldHeartGrad2)"/><path d="M50,85 C24,64 8,45 8,26 C8,13 17,5 28,5 C36,5 44,9 50,16 C56,9 64,5 72,5 C83,5 92,13 92,26 C92,45 76,64 50,85 Z" fill="url(#ldGrain)"/><ellipse cx="29" cy="18" rx="13" ry="7" fill="rgba(255,255,255,.45)" transform="rotate(-22 29 18)"/><ellipse cx="25" cy="14" rx="5.5" ry="2.8" fill="rgba(255,255,255,.75)" transform="rotate(-22 25 14)"/><path d="M50,85 C24,64 8,45 8,26 C8,13 17,5 28,5 C36,5 44,9 50,16 C56,9 64,5 72,5 C83,5 92,13 92,26 C92,45 76,64 50,85 Z" fill="none" stroke="rgba(150,10,60,.5)" stroke-width="1.2"/></svg></span>
     <span class="ld-orbit"></span>
     <span class="ld-orbit ld-orbit-2"></span>
   </div>
@@ -4262,7 +4265,8 @@ document.getElementById("toTop").addEventListener("click", ()=>window.scrollTo({
   const fill = document.getElementById("dcTrackFill");
   const remainEl = document.getElementById("dcTrackRemain");
 
-  function currentDist(){ return haversine(DATA.cities.me.lat, DATA.cities.me.lng, DATA.cities.ta.lat, DATA.cities.ta.lng); }
+  const FLIGHT_KM = 1884, TRAIN_KM = 146;   // 飞机里程 + 高铁里程
+  function currentDist(){ return FLIGHT_KM + TRAIN_KM; }
 
   // [小王子] 距离数字滚动（进入视口时 0 → 实际公里数）
   let distAnimated = false;
@@ -4467,14 +4471,14 @@ document.getElementById("toTop").addEventListener("click", ()=>window.scrollTo({
     if(connected || planeStage >= 1) return;
     planeStage = 1;
     const w = track.clientWidth - 40;
+    const p = FLIGHT_KM / (FLIGHT_KM + TRAIN_KM);
     plane.classList.add("flying");
     plane.style.transition = "left 2.2s cubic-bezier(.4,0,.3,1)";
-    plane.style.left = (w * 0.55) + "px";
-    fill.style.width = (w * 0.55 + 20) + "px";
-    const remain = Math.round(currentDist() * 0.45);
-    remainEl.textContent = "还有 " + remain + " 公里";
-    slider.value = 55; slider.style.setProperty("--pct", "55%");
-    sliderTip.textContent = "飞机已起飞，点击火车换乘";
+    plane.style.left = (w * p) + "px";
+    fill.style.width = (w * p + 20) + "px";
+    remainEl.textContent = "还有 " + TRAIN_KM + " 公里";
+    slider.value = Math.round(p * 100); slider.style.setProperty("--pct", (p*100) + "%");
+    sliderTip.textContent = "飞机已飞 " + FLIGHT_KM + " 公里，点高铁换乘";
     if(window.__sfx && window.__sfxOn && window.__sfxOn()) window.__sfx.bird();
     if(window.__burstParticles) window.__burstParticles(plane, 6);
     setTimeout(()=>{ plane.classList.remove("flying"); plane.style.transition = ""; }, 2300);
@@ -4486,7 +4490,8 @@ document.getElementById("toTop").addEventListener("click", ()=>window.scrollTo({
     if(planeStage < 1){ sliderTip.textContent = "先点飞机起飞吧"; return; }
     if(planeStage >= 2) return;
     const w = track.clientWidth - 40;
-    const planeX = w * 0.55;
+    const p = FLIGHT_KM / (FLIGHT_KM + TRAIN_KM);
+    const planeX = w * p;
     train.classList.add("moving");
     train.style.transition = "right 1.6s ease";
     train.style.opacity = "1";
@@ -4494,7 +4499,7 @@ document.getElementById("toTop").addEventListener("click", ()=>window.scrollTo({
     if(window.__burstParticles) window.__burstParticles(train, 6);
     if(window.__sfx && window.__sfxOn && window.__sfxOn()) window.__sfx.page();
     setTimeout(()=>{
-      // 金线接通 → 飞机降落到火车上方
+      // 高铁走完最后 146 公里 → 会合
       train.classList.remove("moving"); train.style.transition = "";
       planeStage = 2;
       setProgress(1);
