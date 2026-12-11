@@ -203,23 +203,27 @@ body::before{
 }
 .gb-face-front{
   left:0;top:0;width:200px;height:120px;border-radius:6px;
-  box-shadow:0 -1px 0 rgba(255,255,255,.06) inset, -8px 8px 24px rgba(0,0,0,.35), 0 16px 40px rgba(0,0,0,.45);
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.09), rgba(0,0,0,.2) 100%),
+    repeating-linear-gradient(0deg, rgba(240,233,216,.03) 0 2px, transparent 2px 5px);
+  box-shadow:0 -1px 0 rgba(255,255,255,.09) inset, -10px 10px 28px rgba(0,0,0,.42), 0 18px 44px rgba(0,0,0,.5);
 }
 /* 右侧面（透视厚度） */
 .gb-face-side{
-  right:-22px;top:0;width:22px;height:120px;
-  transform:skewY(20deg);
-  background:var(--jade-deep);
+  right:-30px;top:0;width:30px;height:120px;
+  transform:skewY(18deg);
+  background:linear-gradient(90deg, var(--jade-deep), #0e1512);
   border-left:none;border-radius:0 6px 6px 0;
-  box-shadow:inset -4px 0 8px rgba(0,0,0,.3);
+  box-shadow:inset -6px 0 10px rgba(0,0,0,.45);
 }
 /* 盒盖（独立，铰链在背面底边，余弦缓动，丝带散开后延迟翻开） */
 .gb-lid{
   position:absolute;left:50%;top:0;transform:translateX(-50%);
   width:222px;height:46px;
-  background:var(--jade-soft);border:1px solid var(--line);
-  border-bottom:3px solid rgba(0,0,0,.2);border-radius:8px 8px 4px 4px;
-  box-shadow:0 -2px 0 rgba(255,255,255,.06) inset, 0 6px 14px rgba(0,0,0,.35);
+  background:linear-gradient(180deg, #3c5648, #27372f);
+  border:1px solid var(--line);
+  border-bottom:3px solid rgba(0,0,0,.22);border-radius:8px 8px 4px 4px;
+  box-shadow:0 -3px 0 rgba(255,255,255,.12) inset, 0 8px 18px rgba(0,0,0,.42), 0 2px 0 rgba(255,255,255,.05);
   transform-origin:center bottom;
   transition:transform .9s cubic-bezier(.45,.05,.2,1) .4s;
   z-index:3;
@@ -1293,15 +1297,13 @@ body::before{
 /* [R4-3] 撕票：存根沿打孔线撕下旋转飘落，主券下沉 */
 .dc-ticket .tk-stub{transform-origin:left top}
 .dc-ticket .tk-main{transition:transform .25s ease}
-.dc-ticket.torn .tk-stub{animation:stubTear .95s cubic-bezier(.25,.7,.4,1) forwards}
-.dc-ticket.torn .tk-main{transform:translateY(3px) scale(1.03)}
-.dc-ticket.torn{transition:transform .5s ease, opacity .5s ease}
-.dc-ticket.torn{transform:scale(.6)}
+.dc-ticket.torn{overflow:visible;transition:transform .5s ease, opacity .5s ease}
+.dc-ticket.torn .tk-stub{animation:stubTear .9s cubic-bezier(.25,.7,.4,1) forwards}
+.dc-ticket.torn .tk-main{transform:translateY(4px) scale(1.04)}
 @keyframes stubTear{
   0%{opacity:1;transform:translate(0,0) rotateZ(0) scale(1)}
-  25%{opacity:1;transform:translate(-10px,4px) rotateZ(-14deg) scale(.98)}
-  60%{opacity:1;transform:translate(-34px,30px) rotateZ(-40deg) scale(.82)}
-  100%{opacity:0;transform:translate(-58px,78px) rotateZ(-58deg) scale(.7)}
+  35%{opacity:1;transform:translate(-8px,6px) rotateZ(-14deg) scale(.97)}
+  100%{opacity:1;transform:translate(-44px,66px) rotateZ(-48deg) scale(.8)}
 }
 
 /* ============ 异地 · 双城距离轨道（时差模块已删除） ============ */
@@ -1907,8 +1909,8 @@ body.farewell-active #farewell::before{background:rgba(0,0,0,.5)}
   .gb-letter-peek{display:none !important}
   .gift-overlay{opacity:1 !important;visibility:visible !important;transition:none !important}
   /* [R4-9] 票券：直接显示撕票终态 */
-  .dc-ticket.torn{transform:scale(.6) !important;transition:none !important}
-  .dc-ticket.torn .tk-stub{opacity:0 !important;transform:none !important}
+  .dc-ticket.torn{transform:none !important;transition:none !important}
+  .dc-ticket.torn .tk-stub{opacity:1 !important;animation:none !important;transform:translate(-44px,66px) rotateZ(-48deg) scale(.8) !important}
   /* [R4-9] 花束：静态 */
   .bouquet-rose{animation:none !important;opacity:1 !important;transform:none !important}
   .bouquet-petals{display:none !important}
@@ -2142,6 +2144,7 @@ if (localStorage.getItem('gate_ok') === '1') {
               <div class="tk-row"><span>日期</span><b id="tkDateA">2027.01.16</b></div>
               <div class="tk-row"><span>座位</span><b>12A</b></div>
               <div class="tk-row"><span>登机口</span><b>B12</b></div>
+              <div class="tk-row"><span>里程</span><b>1884 km</b></div>
               <div class="tk-barcode"></div>
             </div>
           </div>
@@ -2158,6 +2161,7 @@ if (localStorage.getItem('gate_ok') === '1') {
               <div class="tk-row"><span>日期</span><b id="tkDateB">2027.01.17</b></div>
               <div class="tk-row"><span>座位</span><b>08车 05F</b></div>
               <div class="tk-row"><span>检票口</span><b>1A</b></div>
+              <div class="tk-row"><span>里程</span><b>146 km</b></div>
               <div class="tk-barcode"></div>
             </div>
             <div class="tk-stamp">检<br>票</div>
