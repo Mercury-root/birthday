@@ -1935,13 +1935,13 @@ const PW = '520';
 document.getElementById('gateBtn').addEventListener('click', () => {
   if (document.getElementById('gateInput').value === PW) {
     document.getElementById('gate').style.display = 'none';
-    sessionStorage.setItem('gate_ok', '1');
+    localStorage.setItem('gate_ok', '1');
   } else {
     document.getElementById('gateInput').value = '';
     document.getElementById('gateInput').placeholder = '不对，再想想';
   }
 });
-if (sessionStorage.getItem('gate_ok') === '1') {
+if (localStorage.getItem('gate_ok') === '1') {
   document.getElementById('gate').style.display = 'none';
 }
 </script>
@@ -5046,7 +5046,7 @@ renderQuote();
 </script>
 
 <!-- 1.1 隐藏重置按钮：连点 5 次清空 birthday_ 记忆（可重播入口） -->
-<button id="resetAllMemories" style="position:fixed;bottom:8px;left:8px;width:20px;height:20px;opacity:0.15;background:transparent;border:none;cursor:pointer;font-size:12px;color:var(--ink-faint);z-index:9999" aria-label="重置所有记忆">↺</button>
+<button id="resetAllMemories" title="连点5次重新体验" style="position:fixed;bottom:8px;left:8px;width:24px;height:24px;opacity:0.3;background:transparent;border:none;cursor:pointer;font-size:14px;color:var(--ink-faint);z-index:9999" aria-label="重置所有记忆">↺</button>
 </body>
 </html>
 <!-- SEGMENT_3_END -->
