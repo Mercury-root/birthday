@@ -428,12 +428,7 @@ body::before{
   padding:18px;text-align:center;
 }
 .pw-card.pw-rose .rose-svg{width:150px;height:170px;display:block}
-/* 玫瑰生长：花瓣逐片展开（stroke-dashoffset）+ 茎从下往上（clip-path） */
-.pw-card.pw-rose .rose-petal{
-  stroke-dasharray:60;stroke-dashoffset:60;
-  transition:stroke-dashoffset 1.8s ease;
-}
-.pw-card.pw-rose.grown .rose-petal{stroke-dashoffset:0}
+/* 玫瑰花瓣：始终可见（去掉 stroke-dashoffset，避免「无头玫瑰」）；茎/叶仍做生长动画 */
 .pw-card.pw-rose .rose-stem{
   clip-path:inset(100% 0 0 0);
   transition:clip-path 1.8s ease .3s;
@@ -2953,12 +2948,12 @@ const ROSE_SVG = `
     <path d="M82,98 L94,84" stroke="#c9a86a" stroke-width=".8" opacity=".7"/>
   </g>
   <!-- 花瓣（径向渐变，逐片展开） -->
-  <path class="rose-petal" d="M75,88 C52,80 48,58 62,46 C74,52 78,68 75,88 Z" fill="url(#roseGrad)" stroke="#a83224" stroke-width=".8" opacity=".55"/>
-  <path class="rose-petal" d="M75,88 C98,80 102,58 88,46 C76,52 72,68 75,88 Z" fill="url(#roseGrad)" stroke="#a83224" stroke-width=".8" opacity=".55"/>
-  <path class="rose-petal" d="M75,80 C58,66 62,44 75,38 C88,44 92,66 75,80 Z" fill="url(#roseGrad)" stroke="#a83224" stroke-width=".8" opacity=".7"/>
-  <path class="rose-petal" d="M75,72 C60,60 66,42 75,40 C84,42 90,60 75,72 Z" fill="url(#roseGrad2)" stroke="#a83224" stroke-width=".6" opacity=".85"/>
-  <path class="rose-petal" d="M62,62 C52,56 56,44 66,42 C72,48 70,58 62,62 Z" fill="url(#roseGrad2)" stroke="#a83224" stroke-width=".6" opacity=".9"/>
-  <path class="rose-petal" d="M88,62 C98,56 94,44 84,42 C78,48 80,58 88,62 Z" fill="url(#roseGrad2)" stroke="#a83224" stroke-width=".6" opacity=".9"/>
+  <path class="rose-petal" d="M75,88 C52,80 48,58 62,46 C74,52 78,68 75,88 Z" fill="#c8452f" stroke="#a83224" stroke-width=".8" opacity=".55"/>
+  <path class="rose-petal" d="M75,88 C98,80 102,58 88,46 C76,52 72,68 75,88 Z" fill="#c8452f" stroke="#a83224" stroke-width=".8" opacity=".55"/>
+  <path class="rose-petal" d="M75,80 C58,66 62,44 75,38 C88,44 92,66 75,80 Z" fill="#c8452f" stroke="#a83224" stroke-width=".8" opacity=".7"/>
+  <path class="rose-petal" d="M75,72 C60,60 66,42 75,40 C84,42 90,60 75,72 Z" fill="#d98a6a" stroke="#a83224" stroke-width=".6" opacity=".85"/>
+  <path class="rose-petal" d="M62,62 C52,56 56,44 66,42 C72,48 70,58 62,62 Z" fill="#d98a6a" stroke="#a83224" stroke-width=".6" opacity=".9"/>
+  <path class="rose-petal" d="M88,62 C98,56 94,44 84,42 C78,48 80,58 88,62 Z" fill="#d98a6a" stroke="#a83224" stroke-width=".6" opacity=".9"/>
   <!-- 花心螺旋 -->
   <path d="M75,56 C70,54 70,50 75,50 C80,50 80,54 75,55" fill="none" stroke="#8f2a1e" stroke-width="1.2" stroke-linecap="round"/>
   <!-- 晨露 -->
