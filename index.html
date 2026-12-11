@@ -2660,12 +2660,12 @@ const DATA = {
   nextAnniversary: "2027年3月25日",
 
   album: [
-    { src: "", cap: "第一张合影（请补充图片）" },
-    { src: "", cap: "视频通话" },
-    { src: "", cap: "某个傍晚（请补充图片）" },
-    { src: "", cap: "记得那天（请补充图片）" },
-    { src: "", cap: "还有好多（请补充图片）" },
-    { src: "", cap: "慢慢填满（请补充图片）" },
+    { src: "1.jpg", cap: "第一张合影" },
+    { src: "6.jpg", cap: "视频通话" },
+    { src: "9.jpg", cap: "某个傍晚" },
+    { src: "7.jpg", cap: "记得那天" },
+    { src: "8.jpg", cap: "还有好多" },
+    { src: "10.jpg", cap: "慢慢填满" },
   ],
 
   wordsToTa: "我非常非常想你，特别是在学习的间隙。我觉得这个世界上除了你和学习，什么都不存在了。你也这样想我吗？",
@@ -2679,11 +2679,11 @@ const DATA = {
   giftReveal: "你想知道我对你的爱是什么吗？就是从心底里喜欢你，觉得你的一举一动都很可爱，不高兴你比喜欢我更喜欢别人。你要喜欢别人了我会哭，但是还是喜欢你。",
 
   timeline: [
-    { date: "某年某月", text: "第一张合照", img: "" },   // img 可留空，也可填照片地址
-    { date: "某年某月", text: "我们的视频通话（爱睡觉的小猪）", img: "" },
-    { date: "某年某月", text: "一起走过的地方（请补充）", img: "" },
-    { date: "某年某月", text: "博物馆一日游（爱睡觉的小猪2.0）", img: "" },
-    { date: "某年某月", text: "到今天的每一刻（请补充）", img: "" },
+    { date: "某年某月", text: "第一张合照", img: "1.jpg" },
+    { date: "某年某月", text: "我们的视频通话（爱睡觉的小猪）", img: "2.jpg" },
+    { date: "某年某月", text: "一起走过的地方（请补充）", img: "3.jpg" },
+    { date: "某年某月", text: "博物馆一日游（爱睡觉的小猪2.0）", img: "4.jpg" },
+    { date: "某年某月", text: "毕业合影（好不容易成功版）", img: "5.jpg" },
   ],
 
   bucket: [
@@ -2978,7 +2978,7 @@ function renderAlbum(){
     }
     return `
     <div class="pw-card" data-i="${item.i}">
-      ${item.src ? `<img src="${item.src}" alt="" loading="lazy">` : `<div class="cover"><i>🖼</i>待补充</div>`}
+      ${item.src ? `<img src="${item.src}" alt="">` : `<div class="cover"><i>🖼</i>待补充</div>`}
       <div class="pw-cap">${item.cap}</div>
     </div>`;
   }).join("");
@@ -3156,7 +3156,7 @@ function renderTimeline(){
       <div class="tl-photo-wrap">
         <div class="tl-photo">
           <div class="tl-photo-inner">${item.img
-            ? `<img src="${item.img}" alt="" loading="lazy">`
+            ? `<img src="${item.img}" alt="">`
             : `<div class="tl-photo-placeholder">这里应该有一张照片，等你补上。</div>`}</div>
           <div class="tl-polaroid-date">${item.date}</div>
         </div>
