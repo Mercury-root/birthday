@@ -1496,7 +1496,7 @@ body::before{
 }
 .ink-reveal{
   position:relative;
-  clip-path:circle(0% at var(--inkx) var(--inky));
+  clip-path:none;
   transition:clip-path .7s cubic-bezier(.2,.8,.3,1);
 }
 .ink-reveal.in{
@@ -2616,6 +2616,18 @@ if (sessionStorage.getItem('gate_ok') === '1') {
 <!-- SEGMENT_2_END -->
 <script>
 /* ================= 数据区（请按需修改，均为占位符） ================= */
+/* 容错：捕获脚本错误 → 强制显示内容 + 底部提示错误信息 */
+window.addEventListener('error', function(ev){
+  try {
+    document.querySelectorAll('.ink-reveal, .fade-up').forEach(function(s){ s.classList.add('in'); });
+    var d = document.createElement('div');
+    d.id = 'jsErr';
+    d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:999999;background:#a83224;color:#fff;padding:8px 12px;font-size:12px;line-height:1.6;white-space:pre-wrap';
+    d.textContent = '⚠ 脚本错误：' + (ev.message || (ev.error && ev.error.message) || '未知');
+    document.body.appendChild(d);
+  } catch(e){}
+});
+
 const DATA = {
   names: { me: "你的名字", ta: "TA的名字" },
   startDate: "2020-01-01",       // ← 请改成你们在一起的日子
