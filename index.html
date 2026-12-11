@@ -722,6 +722,9 @@ body::before{
   background:var(--gold-soft);pointer-events:none;
   box-shadow:0 0 4px rgba(224,201,148,.8);
 }
+.startrail-sky .st-comet{fill:#fff6d0;filter:drop-shadow(0 0 6px rgba(255,246,208,.95))}
+.st-final-word{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:clamp(26px,7vw,40px);color:#fff6d0;letter-spacing:.2em;font-family:var(--font-yan),"Noto Serif SC",serif;text-shadow:0 0 18px rgba(255,246,208,.85);pointer-events:none;animation:finalWordPop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes finalWordPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-10deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(3deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
 .startrail-progress{font-size:13px;color:var(--ink-soft);letter-spacing:.15em;margin-top:6px}
 .startrail-done{display:none;color:var(--gold-soft);font-size:14px;letter-spacing:.1em;margin-top:8px}
 .startrail-sky.all .startrail-done{display:block}
@@ -3413,9 +3416,63 @@ function renderStartrail(){
   function updateProgress(){
     const done = lit.filter(Boolean).length;
     progress.textContent = `点亮 ${done} / 5 颗`;
-    if(done >= N){ sky.classList.add("all"); }
+    if(done >= N){
+      sky.classList.add("all");
+      animateStarTrail();
+    }
     else { sky.classList.remove("all"); }
     refreshLines();
+  }
+
+  // 五颗点亮后：光点沿虚线从第一颗滑到最后一颗 + 闪亮 + 弹出「我爱你」
+  function animateStarTrail(){
+    if(sky._trailDone) return;
+    sky._trailDone = true;
+    const lines = [...svg.querySelectorAll(".st-line")];
+    if(!lines.length) return;
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("r", "5");
+    dot.setAttribute("class", "st-comet");
+    svg.appendChild(dot);
+    function sparkle(x, y){
+      const s = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      s.setAttribute("r", "2.5");
+      s.setAttribute("fill", "#fff6d0");
+      s.setAttribute("cx", x);
+      s.setAttribute("cy", y);
+      svg.appendChild(s);
+      s.animate([{opacity:1},{opacity:0}], {duration:450, easing:"ease-out"}).onfinish = ()=>s.remove();
+    }
+    let li = 0;
+    function runLine(){
+      if(li >= lines.length){
+        dot.remove();
+        const word = document.createElement("div");
+        word.className = "st-final-word";
+        word.textContent = STAR_WORDS[STAR_WORDS.length - 1] || "我爱你";
+        sky.appendChild(word);
+        return;
+      }
+      const path = lines[li];
+      const len = path.getTotalLength();
+      const dur = 600;
+      const startT = performance.now();
+      let lastSparkle = 0;
+      function step(now){
+        const t = Math.min(1, (now - startT) / dur);
+        const p = path.getPointAtLength(t * len);
+        dot.setAttribute("cx", p.x);
+        dot.setAttribute("cy", p.y);
+        if(now - lastSparkle > 70){
+          lastSparkle = now;
+          sparkle(p.x + (Math.random()*12-6), p.y + (Math.random()*12-6));
+        }
+        if(t < 1){ requestAnimationFrame(step); }
+        else { li++; runLine(); }
+      }
+      requestAnimationFrame(step);
+    }
+    runLine();
   }
 
   // 金色微粒迸发
