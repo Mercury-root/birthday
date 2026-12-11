@@ -352,7 +352,7 @@ body::before{
 }
 /* 信纸（letter-body 在独立悬浮层内直接显示） */
 .letter-body{
-  display:block;text-align:left;font-size:15px;color:var(--ink);white-space:pre-wrap;
+  display:block;text-align:left;font-size:15px;color:#3a322a;white-space:pre-wrap;
   background:
     repeating-linear-gradient(0deg, rgba(90,70,40,.06) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(90deg, rgba(90,70,40,.03) 0 1px, transparent 1px 12px),
@@ -361,7 +361,7 @@ body::before{
   clip-path:polygon(0.5% 1%, 99.5% 0.5%, 99.3% 99%, 0.4% 99.6%);
 }
 .letter-body .salute{color:#3a322a;font-size:17px;font-weight:600;margin-bottom:14px;letter-spacing:.15em}
-.letter-body .sign{text-align:right;margin-top:20px;color:var(--ink-soft)}
+.letter-body .sign{text-align:right;margin-top:20px;color:#5a4a32}
 .letter-body .sign .name{color:var(--cinnabar);font-weight:600}
 .letter-body .ph{color:#8a7a5a;background:rgba(201,168,106,.14);border-color:#c9a86a}
 /* 信纸竖排标题 */
@@ -421,7 +421,8 @@ body::before{
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:18px;text-align:center;
 }
-.pw-card.pw-rose .rose-svg{width:150px;height:170px;display:block}
+.pw-card.pw-rose .rose-svg{width:150px;height:170px;display:block;animation:roseFloat 4s ease-in-out infinite}
+@keyframes roseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 /* 玫瑰花瓣：始终可见（去掉 stroke-dashoffset，避免「无头玫瑰」）；茎/叶仍做生长动画 */
 .pw-card.pw-rose .rose-stem{
   clip-path:inset(100% 0 0 0);
@@ -789,7 +790,7 @@ body::before{
     repeating-linear-gradient(0deg, rgba(90,70,40,.12) 0 1px, transparent 1px 3px),
     #e9e2d0;
   border:1px solid var(--line);border-radius:10px;padding:40px 30px;
-  font-family:var(--font-yan),"Kaiti SC","STKaiti","KaiTi",serif;font-size:18px;line-height:2.2;
+  font-family:var(--font-yan),"Kaiti SC","STKaiti","KaiTi",serif;font-size:clamp(15px,4.2vw,18px);line-height:2.2;
   color:#3a322a;position:relative;
   transform:rotateZ(-1.5deg) rotateX(2deg);
   box-shadow:0 2px 4px rgba(0,0,0,.3), 0 20px 40px rgba(0,0,0,.4), 0 40px 80px rgba(0,0,0,.5);
@@ -4694,7 +4695,7 @@ function animateFireworkText(){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const scenes = [{ text:"小艾宝贝" }, { text:"生日快乐" }, { type:"cake" }];
   let si = 0;
-  const GREEN = ["#7bd07a","#5dbd5d","#a3e0a0","#c8eec4","#4fae4f"];
+  const GREEN = ["#4ade80","#22c55e","#34d399","#86efac","#16a34a"];
   function sample(paint){
     const off = document.createElement("canvas");
     off.width = W; off.height = H;
@@ -4724,12 +4725,9 @@ function animateFireworkText(){
         const x = p.x + (p.tx - p.x)*e, y = p.y + (p.ty - p.y)*e;
         let a = 1;
         if(t > 4.7) a = Math.max(0, 1 - (t-4.7)/.7);
-        ctx.globalAlpha = a * .55;
-        ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.arc(x, y, p.s*2.4, 0, Math.PI*2); ctx.fill();
         ctx.globalAlpha = a;
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath(); ctx.arc(x, y, p.s*.9, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(x, y, p.s, 0, Math.PI*2); ctx.fill();
       }
       ctx.globalAlpha = 1;
       if(t < 5.4){ requestAnimationFrame(step); }
