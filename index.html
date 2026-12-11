@@ -1303,12 +1303,10 @@ body::before{
 .dc-ticket.torn .tk-main{transform:translateY(4px) scale(1.04)}
 @keyframes stubTear{
   0%{opacity:1;transform:translate(0,0) rotateZ(0) scale(1)}
-  15%{opacity:1;transform:translate(-4px,2px) rotateZ(3deg) scale(.99)}
-  35%{opacity:1;transform:translate(-16px,14px) rotateZ(-22deg) scale(.94)}
-  60%{opacity:1;transform:translate(-32px,38px) rotateZ(-52deg) scale(.85)}
-  78%{opacity:1;transform:translate(-44px,56px) rotateZ(-72deg) scale(.8)}
-  90%{opacity:1;transform:translate(-40px,50px) rotateZ(-67deg) scale(.8)}
-  100%{opacity:1;transform:translate(-42px,54px) rotateZ(-70deg) scale(.8)}
+  20%{opacity:1;transform:translate(-8px,4px) rotateZ(-12deg) scale(.96)}
+  50%{opacity:.9;transform:translate(-24px,24px) rotateZ(-42deg) scale(.85)}
+  80%{opacity:.4;transform:translate(-40px,52px) rotateZ(-66deg) scale(.75)}
+  100%{opacity:0;transform:translate(-50px,72px) rotateZ(-78deg) scale(.7)}
 }
 
 /* ============ 异地 · 双城距离轨道（时差模块已删除） ============ */
@@ -1916,7 +1914,7 @@ body.farewell-active #farewell::before{background:rgba(0,0,0,.5)}
   .gift-overlay{opacity:1 !important;visibility:visible !important;transition:none !important}
   /* [R4-9] 票券：直接显示撕票终态 */
   .dc-ticket.torn{transform:none !important;transition:none !important}
-  .dc-ticket.torn .tk-stub{opacity:1 !important;animation:none !important;transform:translate(-44px,66px) rotateZ(-48deg) scale(.8) !important}
+  .dc-ticket.torn .tk-stub{opacity:0 !important;animation:none !important}
   /* [R4-9] 花束：静态 */
   .bouquet-rose{animation:none !important;opacity:1 !important;transform:none !important}
   .bouquet-petals{display:none !important}
@@ -2706,11 +2704,11 @@ const DATA = {
   ],
 
   songs: [
-    { t: "The moment", a: "孙燕姿", src: "", qipai: "点绛唇" },
-    { t: "答案", a: "冒海东 & 徐丽东", src: "", qipai: "鹧鸪天" },
-    { t: "词不达意", a: "林忆莲", src: "", qipai: "蝶恋花" },
-    { t: "猛犸", a: "后海大鲨鱼", src: "", qipai: "长相思" },
-    { t: "天外来物", a: "薛之谦", src: "", qipai: "鹊桥仙" },
+    { t: "The Moment", a: "孙燕姿", src: "孙燕姿 - The Moment.mp3", qipai: "点绛唇" },
+    { t: "答案", a: "冒海东 & 徐丽东", src: "答案.mp3", qipai: "鹧鸪天" },
+    { t: "词不达意", a: "林忆莲", src: "林忆莲 - 词不达意.mp3", qipai: "蝶恋花" },
+    { t: "猛犸", a: "后海大鲨鱼", src: "后海大鲨鱼 - 猛犸.mp3", qipai: "长相思" },
+    { t: "天外来物", a: "薛之谦", src: "薛之谦 - 天外来物.mp3", qipai: "鹊桥仙" },
   ],
 
   quotes: [
@@ -2767,7 +2765,7 @@ const DATA = {
 
   easter: "爱你",
 
-  audio: { src: "", name: "我们的歌（请补充音频文件）" },
+  audio: { src: "卢广仲-刻在我心底的名字.mp3", name: "刻在我心底的名字" },
 
   // ============ 异地专属配置（请按需修改） ============
   cities: {
@@ -4066,7 +4064,7 @@ function renderSongs(){
     if(song.src){
       if(!songAudio || songAudio.dataset.i !== String(+b.dataset.i)){
         if(songAudio) songAudio.pause();
-        songAudio = new Audio(song.src);
+        songAudio = new Audio(encodeURIComponent(song.src));
         songAudio.dataset.i = b.dataset.i;
       }
       if(songAudio.paused){
@@ -4174,7 +4172,7 @@ let audio = null;
 audioFab.addEventListener("click", ()=>{
   if(!DATA.audio.src){ alert("还没有设置背景音乐，等你在 DATA.audio.src 里补充音频文件后，点击这里即可播放。"); return; }
   if(!audio){
-    audio = new Audio(DATA.audio.src);
+    audio = new Audio(encodeURIComponent(DATA.audio.src));
     audio.loop = true;
   }
   if(audio.paused){ audio.play(); audioFab.classList.add("playing"); audioFab.textContent = "♫"; }
@@ -4655,7 +4653,7 @@ const blowRingFg = document.getElementById("blowRingFg");
 const RING_LEN = 119.4; // 2πr, r=19
 let blowTimer = null, blowStart = 0, blowRAF = null;
 
-/* 烟花堆字：王欣艺 → 生日快乐 → 大蛋糕+玫瑰 */
+/* 烟花堆字：王欣艺 → 生日快乐 → 大蛋糕+玫瑰（绿色粒子，慢速成形，停顿5秒） */
 function animateFireworkText(){
   const canvas = document.getElementById("fireworkTextCanvas");
   const stage = document.getElementById("fireworkStage");
@@ -4668,6 +4666,7 @@ function animateFireworkText(){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const scenes = [{ text:"王欣艺" }, { text:"生日快乐" }, { type:"cake" }];
   let si = 0;
+  const GREEN = ["#7CFC00","#39FF14","#00E676","#B9F6CA","#A5D6A7","#66FF00"];
   function sample(paint){
     const off = document.createElement("canvas");
     off.width = W; off.height = H;
@@ -4679,30 +4678,44 @@ function animateFireworkText(){
     for(let y=0; y<H; y+=4){ for(let x=0; x<W; x+=4){ if(d[(y*W+x)*4+3] > 128) pts.push({x, y}); } }
     return pts;
   }
-  const textPts = t => sample((o,w,h)=>{ o.font = "700 " + Math.min(66, w/(t.length*1.2)) + "px 'Kaiti SC','STKaiti','KaiTi',serif"; o.textAlign="center"; o.textBaseline="middle"; o.fillText(t, w/2, h/2); });
+  const textPts = t => sample((o,w,h)=>{ o.font = "700 " + Math.min(84, w/(t.length*1.02)) + "px 'Kaiti SC','STKaiti','KaiTi',serif"; o.textAlign="center"; o.textBaseline="middle"; o.fillText(t, w/2, h/2); });
   const cakePts = () => sample((o,w,h)=>{
-    const cx=w/2, cy=h/2+22;
-    o.fillRect(cx-70,cy-46,140,26); o.fillRect(cx-52,cy-72,104,26); o.fillRect(cx-34,cy-98,68,26);
-    o.fillRect(cx-2,cy-118,4,20); o.beginPath(); o.arc(cx,cy-124,8,0,Math.PI*2); o.fill();
-    o.beginPath(); o.arc(cx+86,cy-40,20,0,Math.PI*2); o.fill(); o.fillRect(cx+85,cy-20,3,24);
+    const cx=w/2, cy=h/2+14;
+    o.fillRect(cx-88,cy-58,176,30); o.fillRect(cx-65,cy-88,130,30); o.fillRect(cx-42,cy-118,84,30);
+    o.fillRect(cx-2,cy-142,4,24); o.beginPath(); o.arc(cx,cy-148,10,0,Math.PI*2); o.fill();
+    o.beginPath(); o.arc(cx+100,cy-46,25,0,Math.PI*2); o.fill(); o.fillRect(cx+99,cy-21,3,30);
   });
+  // 玫瑰花瓣（缓缓飘落，蛋糕场景时显示）
+  const petals = [];
+  for(let i=0;i<26;i++){ petals.push({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.4, vy:.35+Math.random()*.65, s:3+Math.random()*4, r:Math.random()*Math.PI*2, vr:(Math.random()-.5)*.03 }); }
+  function drawPetals(){
+    ctx.fillStyle = "#ff9eb5";
+    for(const p of petals){
+      p.y += p.vy; p.x += p.vx; p.r += p.vr;
+      if(p.y > H+10){ p.y = -10; p.x = Math.random()*W; }
+      ctx.globalAlpha = .7;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillRect(-p.s/2, -p.s/3, p.s, p.s*.66); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
   function play(points){
-    const colors = ["#ffd24a","#ff9a3c","#ff6b6b","#ffc2d1","#ffe08a"];
-    const parts = points.map(p => ({ x:Math.random()*W, y:Math.random()*H, tx:p.x, ty:p.y, d:Math.random()*0.7, c:colors[(Math.random()*colors.length)|0], s:1.5+Math.random()*1.5 }));
+    const parts = points.map(p => ({ x:Math.random()*W, y:Math.random()*H, tx:p.x, ty:p.y, d:Math.random()*1.2, c:GREEN[(Math.random()*GREEN.length)|0], s:3+Math.random()*3 }));
     const t0 = performance.now();
     function step(now){
       const t = (now - t0) / 1000;
       ctx.clearRect(0,0,W,H);
+      const isCake = scenes[si].type === "cake";
+      if(isCake) drawPetals();
       for(const p of parts){
-        const k = Math.min(1, Math.max(0, (t - p.d) / 0.7));
+        const k = Math.min(1, Math.max(0, (t - p.d) / 1.4));
         const e = 1 - Math.pow(1-k, 3);
         const x = p.x + (p.tx - p.x)*e, y = p.y + (p.ty - p.y)*e;
-        let a = k < 0.9 ? 1 : Math.max(0, 1 - (k-0.9)/0.1);
-        if(t > 2.4) a = Math.max(0, 1 - (t-2.4)/0.6);
+        let a = 1;
+        if(t > 6.2) a = Math.max(0, 1 - (t-6.2)/.8);
         ctx.globalAlpha = a; ctx.fillStyle = p.c; ctx.fillRect(x, y, p.s, p.s);
       }
       ctx.globalAlpha = 1;
-      if(t < 3){ requestAnimationFrame(step); }
+      if(t < 7){ requestAnimationFrame(step); }
       else { si++; if(si < scenes.length){ next(); } else { ctx.clearRect(0,0,W,H); } }
     }
     requestAnimationFrame(step);
